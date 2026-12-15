@@ -1,0 +1,2309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAT 2027 - Simulasi Seleksi Kompetensi Dasar (SKD) CPNS</title>
+    <style>
+        :root {
+            --bkn-navy: #0b3c6d;
+            --bkn-blue: #1976d2;
+            --bkn-light-bg: #eef2f6;
+            --btn-green: #28a745;
+            --btn-red: #dc3545;
+            --btn-orange: #fd7e14;
+            --border-color: #cfd8dc;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bkn-light-bg);
+            color: #212529;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ================= HEADER RESMI CAT BKN ================= */
+        .top-header {
+            background: linear-gradient(90deg, #07294d 0%, #0b3c6d 60%, #145391 100%);
+            color: #ffffff;
+            padding: 10px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid #f59e0b;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+
+        .brand-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-badge {
+            background: #ffffff;
+            color: var(--bkn-navy);
+            font-weight: 900;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 16px;
+            letter-spacing: 1px;
+            border: 2px solid #f59e0b;
+        }
+
+        .brand-title h1 {
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-title p {
+            font-size: 12px;
+            color: #cbd5e1;
+            margin-top: 2px;
+        }
+
+        .participant-header-info {
+            text-align: right;
+            font-size: 13px;
+            display: none;
+        }
+
+        /* ================= HALAMAN 1: LOGIN CAT BKN ================= */
+                /* ================= HALAMAN 1: LOGIN CAT BKN ================= */
+                 /* ================= HALAMAN 1: LOGIN CAT BKN ================= */
+        .auth-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: flex-start; /* Menempelkan form ke sisi kiri */
+            align-items: center;
+            padding: 20px 3%; /* Mengurangi jarak tepi kiri agar form lebih minggir */
+            background-image: 
+                linear-gradient(rgba(11, 60, 109, 0.30), rgba(11, 60, 109, 0.45)),
+                url('bg-guru.jpg');
+            background-size: cover;
+            background-position: 75% center; /* Menggeser fokus gambar guru ke kanan */
+            background-repeat: no-repeat;
+        }
+        .card-bkn {
+            background: rgba(255, 255, 255, 0.94); /* Sedikit transparan agar lebih menyatu */
+            width: 100%;
+            max-width: 400px; /* Memperkecil lebar kotak login dari 480px menjadi 400px */
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+
+        .card-bkn-header {
+            background-color: var(--bkn-navy);
+            color: white;
+            padding: 14px 20px;
+            font-weight: bold;
+            font-size: 15px;
+            text-align: center;
+        }
+
+        .card-bkn-body {
+            padding: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #334155;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid #94a3b8;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--bkn-blue);
+            box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.2);
+        }
+
+        .info-note {
+            background-color: #fff8e1;
+            border-left: 4px solid #f59e0b;
+            padding: 10px 12px;
+            font-size: 12px;
+            color: #5d4037;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        /* ================= HALAMAN 2: KONFIRMASI DATA ================= */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 18px;
+            font-size: 13.5px;
+        }
+
+        .data-table td {
+            padding: 9px 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .data-table td:first-child {
+            font-weight: bold;
+            width: 42%;
+            color: #475569;
+        }
+
+        /* ================= HALAMAN 3: LAYAR UTAMA UJIAN CAT ================= */
+        .exam-wrapper {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+            padding: 14px 20px;
+            max-width: 1360px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Bar Informasi Statistik Ujian (Ciri Khas CAT BKN) */
+        .status-bar {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            padding: 10px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            gap: 10px;
+        }
+
+        .stat-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            border-right: 1px solid #e2e8f0;
+            padding-right: 16px;
+        }
+
+        .stat-box:last-child {
+            border-right: none;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #64748b;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .stat-value {
+            font-size: 16px;
+            font-weight: bold;
+            color: #0f172a;
+            margin-top: 2px;
+        }
+
+        .stat-value.green { color: var(--btn-green); }
+        .stat-value.red { color: var(--btn-red); }
+
+        .timer-panel {
+            background-color: #1e293b;
+            color: #ffffff;
+            padding: 8px 18px;
+            border-radius: 5px;
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .timer-panel .t-label {
+            font-size: 11px;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
+
+        .timer-panel .t-clock {
+            font-size: 22px;
+            font-weight: bold;
+            font-family: 'Courier New', Courier, monospace;
+            color: #38bdf8;
+            letter-spacing: 1px;
+        }
+
+        .timer-panel.warning .t-clock {
+            color: #f87171;
+        }
+
+        /* Grid Konten Utama: Soal di Kiri, Navigasi Nomor di Kanan */
+        .exam-main-grid {
+            display: grid;
+            grid-template-columns: 1fr 310px;
+            gap: 16px;
+            flex: 1;
+        }
+
+        .question-panel {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+        }
+
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+        }
+
+        .q-number-badge {
+            background-color: var(--bkn-navy);
+            color: #ffffff;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .q-category-tag {
+            background-color: #e0f2fe;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12.5px;
+            font-weight: bold;
+        }
+
+        .q-body {
+            font-size: 15px;
+            line-height: 1.65;
+            margin-bottom: 22px;
+            color: #1e293b;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-row {
+            display: flex;
+            align-items: flex-start;
+            padding: 11px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.15s;
+            font-size: 14.5px;
+            line-height: 1.45;
+        }
+
+        .option-row:hover {
+            background-color: #f1f5f9;
+        }
+
+        .option-row.selected-temp {
+            background-color: #eff6ff;
+            border-color: var(--bkn-blue);
+            font-weight: 600;
+        }
+
+        .option-row.saved-answer {
+            background-color: #ecfdf5;
+            border-color: var(--btn-green);
+        }
+
+        .option-row input[type="radio"] {
+            margin-top: 3px;
+            margin-right: 12px;
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+
+        /* Tombol Aksi Bawah Khas BKN */
+        .action-bar {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 4px;
+            font-size: 13.5px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #ffffff;
+            transition: opacity 0.15s;
+        }
+
+        .btn:hover { opacity: 0.9; }
+        .btn:disabled { background-color: #94a3b8; cursor: not-allowed; }
+
+        .btn-primary { background-color: var(--bkn-blue); }
+        .btn-warning { background-color: var(--btn-orange); }
+        .btn-success { background-color: var(--btn-green); }
+        .btn-danger  { background-color: var(--btn-red); }
+        .btn-secondary { background-color: #64748b; }
+
+        /* Panel Navigasi Nomor Soal (Merah & Hijau Standar BKN) */
+        .nav-panel {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .nav-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--bkn-navy);
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+
+        .legend-box {
+            display: flex;
+            gap: 14px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot-green { width: 14px; height: 14px; background: var(--btn-green); border-radius: 3px; }
+        .dot-red   { width: 14px; height: 14px; background: var(--btn-red); border-radius: 3px; }
+
+        .number-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            max-height: 360px;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+
+        .num-cell {
+            padding: 8px 0;
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+            color: #ffffff;
+            background-color: var(--btn-red); /* Default Merah = Belum Dijawab */
+            border-radius: 3px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .num-cell.answered {
+            background-color: var(--btn-green); /* Hijau = Sudah Tersimpan */
+        }
+
+        .num-cell.current {
+            border: 2px solid #0f172a;
+            box-shadow: 0 0 0 2px #f59e0b;
+        }
+
+        /* ================= HALAMAN 4: HASIL SKOR AKHIR ================= */
+        .result-wrapper {
+            display: none;
+            max-width: 780px;
+            margin: 30px auto;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .result-body {
+            padding: 24px;
+        }
+
+        .score-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+            font-size: 14px;
+        }
+
+        .score-table th, .score-table td {
+            border: 1px solid #cbd5e1;
+            padding: 11px;
+            text-align: center;
+        }
+
+        .score-table th {
+            background-color: #f1f5f9;
+            color: var(--bkn-navy);
+        }
+
+        .badge-pass {
+            background: #dcfce7;
+            color: #166534;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .badge-fail {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        @media (max-width: 860px) {
+            .exam-main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER APLIKASI -->
+    <header class="top-header">
+        <div class="brand-area">
+            <div class="logo-badge">CAT CPNS 2027</div>
+            <div class="brand-title">
+                <h1>COMPUTER ASSISTED TEST (CAT)</h1>
+                <p>Simulasi Seleksi Kompetensi Dasar (SKD) Calon Pegawai Negeri Sipil</p>
+            </div>
+        </div>
+        <div class="participant-header-info" id="header-user-info">
+            <div style="font-weight: bold;" id="hdr-nama">PESERTA SIMULASI</div>
+            <div style="font-size: 12px; color: #cbd5e1;" id="hdr-nopes">No. Peserta: -</div>
+        </div>
+    </header>
+
+         <!-- TAHAP 1: FORM LOGIN STANDAR CAT BKN -->
+    <div class="auth-wrapper" id="step-login">
+        <div class="card-bkn">
+            <div class="card-bkn-header">LOGIN PESERTA UJIAN CAT BKN</div>
+            <div class="card-bkn-body">
+                <div class="info-note">
+                    <strong>Petunjuk Simulasi:</strong> Masukkan identitas Anda. Untuk <strong>PIN Sesi</strong>, silakan minta langsung kepada <strong>Admin</strong> sebelum memulai ujian.
+                </div>
+                <div class="form-group">
+                    <label>Nomor Induk Kependudukan (NIK)</label>
+                    <input type="text" id="input-nik" placeholder="Masukkan 16 digit NIK" maxlength="16">
+                </div>
+                <div class="form-group">
+                    <label>Nomor Peserta Ujian</label>
+                    <input type="text" id="input-nopes" placeholder="Masukkan Nomor Peserta">
+                </div>
+                <div class="form-group">
+                    <label>Nama Lengkap Peserta</label>
+                    <input type="text" id="input-nama" placeholder="Masukkan Nama Lengkap">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div class="form-group">
+                        <label>PIN Registrasi</label>
+                        <input type="text" id="input-pin-reg" placeholder="Masukkan PIN Registrasi">
+                    </div>
+                    <div class="form-group">
+                        <label>PIN Sesi (Dari Admin)</label>
+                        <input type="password" id="input-pin-sesi" placeholder="Masukkan PIN Admin">
+                    </div>
+                </div>
+                <button class="btn btn-primary" style="width: 100%; margin-top: 6px; padding: 12px;" onclick="goToConfirmation()">LOGIN</button>
+                                           <div style="margin-top: 14px; text-align: center; border-top: 1px solid #e2e8f0; padding-top: 12px;">
+                    <span style="font-size: 12px; color: #64748b; display: block; margin-bottom: 8px;">Belum punya PIN Sesi?</span>
+                    <a href="https://wa.me/6282296993148" 
+                       target="_blank" 
+                       style="display: inline-block; width: 100%; background-color: #25D366; color: #ffffff; text-decoration: none; padding: 10px; border-radius: 4px; font-size: 13.5px; font-weight: bold;">
+                       Hubungi Admin via WhatsApp
+                    </a>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- TAHAP 2: HALAMAN KONFIRMASI DATA PESERTA -->
+    <div class="auth-wrapper" id="step-confirm" style="display: none;">
+        <div class="card-bkn" style="max-width: 560px;">
+            <div class="card-bkn-header">KONFIRMASI DATA PESERTA UJIAN</div>
+            <div class="card-bkn-body">
+                <p style="font-size: 13.5px; margin-bottom: 14px; color: #334155;">
+                    Pastikan data diri di bawah ini sudah sesuai sebelum Anda menekan tombol <strong>Mulai Ujian</strong>:
+                </p>
+                <table class="data-table">
+                    <tr><td>NIK</td><td id="conf-nik">-</td></tr>
+                    <tr><td>Nomor Peserta</td><td id="conf-nopes">-</td></tr>
+                    <tr><td>Nama Peserta</td><td id="conf-nama">-</td></tr>
+                    <tr><td>Jenis Seleksi</td><td>Seleksi Kompetensi Dasar (SKD) CPNS</td></tr>
+                    <tr><td>Jumlah Soal & Waktu</td><td id="conf-info-soal">-</td></tr>
+                </table>
+                <div class="info-note">
+                    <strong>Penting:</strong> Klik pilihan jawaban lalu tekan tombol <strong>"Simpan dan Lanjutkan"</strong> agar jawaban tersimpan (kotak nomor berubah menjadi hijau).
+                </div>
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button class="btn btn-danger" onclick="cancelToLogin()">Batal</button>
+                    <button class="btn btn-success" onclick="startExam()">Mulai Ujian</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAHAP 3: LAYAR UTAMA UJIAN CAT BKN -->
+    <div class="exam-wrapper" id="step-exam">
+        <!-- Bar Informasi Atas -->
+        <div class="status-bar">
+            <div class="stat-group">
+                <div class="stat-box">
+                    <div class="stat-label">Batas Waktu</div>
+                    <div class="stat-value" id="stat-batas-waktu">10 Menit</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Jumlah Soal</div>
+                    <div class="stat-value" id="stat-total-soal">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Soal Dijawab</div>
+                    <div class="stat-value green" id="stat-dijawab">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Belum Dijawab</div>
+                    <div class="stat-value red" id="stat-belum">0</div>
+                </div>
+            </div>
+
+            <div class="timer-panel" id="timer-box">
+                <div class="t-label">Sisa Waktu</div>
+                <div class="t-clock" id="clock-display">00:10:00</div>
+            </div>
+        </div>
+
+        <!-- Area Soal & Navigasi -->
+        <div class="exam-main-grid">
+            <!-- Kiri: Konten Soal -->
+            <div class="question-panel">
+                <div>
+                    <div class="q-header">
+                        <span class="q-number-badge" id="q-title-num">Soal No. 1</span>
+                        <span class="q-category-tag" id="q-category">TWK</span>
+                    </div>
+                    <div class="q-body" id="q-text">Memuat teks soal...</div>
+                    <div class="options-container" id="options-list"></div>
+                </div>
+
+                <!-- Tombol Aksi Standar BKN -->
+                <div class="action-bar">
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="saveAndNext()">Simpan dan Lanjutkan</button>
+                        <button class="btn btn-warning" onclick="skipQuestion()">Lewatkan Soal Ini</button>
+                    </div>
+                    <button class="btn btn-danger" onclick="confirmFinishExam()">Selesai Ujian</button>
+                </div>
+            </div>
+
+            <!-- Kanan: Kotak Nomor Soal (Merah / Hijau) -->
+            <div class="nav-panel">
+                <div>
+                    <div class="nav-title">NAVIGASI NOMOR SOAL</div>
+                    <div class="legend-box">
+                        <div class="legend-item"><span class="dot-green"></span> Sudah Dijawab</div>
+                        <div class="legend-item"><span class="dot-red"></span> Belum Dijawab</div>
+                    </div>
+                    <div class="number-grid" id="number-grid"></div>
+                </div>
+                <div style="margin-top: 14px; font-size: 11.5px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 8px;">
+                    Klik angka nomor soal di atas untuk berpindah secara langsung ke nomor yang dituju.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAHAP 4: HASIL SKOR AKHIR -->
+    <div class="result-wrapper" id="step-result">
+        <div class="card-bkn-header">HASIL SIMULASI COMPUTER ASSISTED TEST (CAT) BKN</div>
+        <div class="result-body">
+            <table class="data-table" style="margin-bottom: 12px;">
+                <tr><td>Nama Peserta</td><td id="res-nama">-</td></tr>
+                <tr><td>Nomor Peserta / NIK</td><td id="res-id">-</td></tr>
+            </table>
+
+            <table class="score-table">
+                <thead>
+                    <tr>
+                        <th>Kelompok Materi SKD</th>
+                        <th>Jumlah Soal</th>
+                        <th>Skor Diperoleh</th>
+                        <th>Nilai Ambang Batas</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="score-tbody"></tbody>
+                <tfoot>
+                    <tr style="font-weight: bold; background-color: #f8fafc;">
+                        <td colspan="2">TOTAL NILAI SKD</td>
+                        <td id="res-total-skor" style="font-size: 16px; color: #0b3c6d;">0</td>
+                        <td id="res-total-pg">0</td>
+                        <td id="res-status-akhir">-</td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-primary" onclick="location.reload()">Ulangi Simulasi Dari Awal</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // KONFIGURASI SIMULASI (Ubah menjadi 6000 detik untuk 100 menit standar BKN)
+        // =========================================================================
+        const DURASI_DETIK = 6000; // 600 detik = 10 menit (untuk demo)
+
+        const PIN_SESI_ADMIN = "CPNS2027";
+
+        // Nilai Ambang Batas (Passing Grade)
+        // Catatan: Untuk 110 soal asli BKN: TWK = 65, TIU = 80, TKP = 166
+        // Di bawah ini disesuaikan dengan jumlah soal contoh (2 soal per subtes)
+        const PASSING_GRADE = {
+            TWK: 65,
+            TIU: 80,
+            TKP: 166
+        };
+
+        // =========================================================================
+        // BANK SOAL SIMULASI (TWK, TIU, TKP)
+        // =========================================================================
+        const bankSoal = [
+          
+                        {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "1. Kedudukan Pancasila sebagai sumber dari segala sumber hukum negara di Indonesia tercantum secara tegas dalam...",
+                pilihan: [
+                    { teks: "Pasal 1 ayat (3) UUD Negara Republik Indonesia Tahun 1945", skor: 0 },
+                    { teks: "Undang-Undang Nomor 12 Tahun 2011 tentang Pembentukan Peraturan Perundang-undangan", skor: 5 },
+                    { teks: "Ketetapan MPR Nomor XVIII/MPR/1998", skor: 0 },
+                    { teks: "Dekrit Presiden 5 Juli 1959", skor: 0 },
+                    { teks: "Pasal 29 ayat (1) UUD Negara Republik Indonesia Tahun 1945", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "2. Bela negara merupakan hak dan kewajiban setiap warga negara. Bentuk keikutsertaan warga negara dalam upaya bela negara secara non-fisik di lingkungan kerja ASN adalah...",
+                pilihan: [
+                    { teks: "Mengikuti pelatihan dasar kemiliteran secara sukarela", skor: 0 },
+                    { teks: "Menolak seluruh budaya asing yang masuk ke Indonesia", skor: 0 },
+                    { teks: "Memberikan pelayanan publik secara profesional, akuntabel, dan bebas dari praktik korupsi", skor: 5 },
+                    { teks: "Mengutamakan kepentingan kelompok di atas kepentingan instansi", skor: 0 },
+                    { teks: "Menyebarkan informasi internal kantor ke media sosial", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "3. Dalam sistem ketatanegaraan Indonesia pasca-amandemen UUD 1945, lembaga negara yang berwenang memutus sengketa kewenangan lembaga negara yang kewenangannya diberikan oleh UUD 1945 adalah...",
+                pilihan: [
+                    { teks: "Mahkamah Agung", skor: 0 },
+                    { teks: "Majelis Permusyawaratan Rakyat", skor: 0 },
+                    { teks: "Mahkamah Konstitusi", skor: 5 },
+                    { teks: "Komisi Yudisial", skor: 0 },
+                    { teks: "Dewan Perwakilan Daerah", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "4. Seorang pejabat pengadaan barang dan jasa menolak pemberian sejumlah uang dari rekanan proyek meskipun proyek tersebut telah selesai dikerjakan dan tidak merugikan keuangan negara. Sikap pejabat tersebut mencerminkan nilai integritas berupa...",
+                pilihan: [
+                    { teks: "Tanggung jawab dan kerja keras", skor: 0 },
+                    { teks: "Kejujuran dan kemandirian", skor: 5 },
+                    { teks: "Kepedulian dan kesederhanaan", skor: 0 },
+                    { teks: "Kedisiplinan dan keberanian", skor: 0 },
+                    { teks: "Keadilan dan keterbukaan", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "5. Semboyan Bhinneka Tunggal Ika yang terdapat pada lambang negara Garuda Pancasila pertama kali ditemukan dalam kitab Sutasoma karangan Mpu Tantular pada masa Kerajaan...",
+                pilihan: [
+                    { teks: "Sriwijaya", skor: 0 },
+                    { teks: "Singasari", skor: 0 },
+                    { teks: "Kutai", skor: 0 },
+                    { teks: "Majapahit", skor: 5 },
+                    { teks: "Mataram Kuno", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "6. Nasionalisme dalam arti sempit yang menganggap bangsanya sendiri paling unggul dan merendahkan bangsa lain sehingga bertentangan dengan sila kedua Pancasila disebut...",
+                pilihan: [
+                    { teks: "Patriotisme", skor: 0 },
+                    { teks: "Chauvinisme", skor: 5 },
+                    { teks: "Etnosentrisme", skor: 0 },
+                    { teks: "Primordialisme", skor: 0 },
+                    { teks: "Kosmopolitanisme", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "7. Berdasarkan Pasal 24B ayat (1) UUD Negara Republik Indonesia Tahun 1945, Komisi Yudisial bersifat mandiri dan berwenang mengusulkan pengangkatan...",
+                pilihan: [
+                    { teks: "Hakim Konstitusi", skor: 0 },
+                    { teks: "Hakim Agung", skor: 5 },
+                    { teks: "Jaksa Agung", skor: 0 },
+                    { teks: "Ketua Badan Pemeriksa Keuangan", skor: 0 },
+                    { teks: "Anggota Dewan Pertimbangan Presiden", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "8. Peristiwa Rengasdengklok pada tanggal 16 Agustus 1945 dilatarbelakangi oleh perbedaan pendapat antara golongan tua dan golongan muda mengenai...",
+                pilihan: [
+                    { teks: "Pemilihan Presiden dan Wakil Presiden pertama Indonesia", skor: 0 },
+                    { teks: "Rumusan dasar negara dalam Piagam Jakarta", skor: 0 },
+                    { teks: "Waktu dan tata cara pelaksanaan proklamasi kemerdekaan Indonesia", skor: 5 },
+                    { teks: "Pembentukan Tentara Keamanan Rakyat (TKR)", skor: 0 },
+                    { teks: "Pembagian wilayah provinsi di Indonesia", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "9. Penulisan huruf kapital yang tepat sesuai dengan Ejaan Bahasa Indonesia yang Disempurnakan (EYD V) terdapat pada kalimat...",
+                pilihan: [
+                    { teks: "Presiden Joko Widodo meresmikan jembatan di Provinsi kalimantan timur.", skor: 0 },
+                    { teks: "Pada hari Senin, Gubernur Sulawesi Selatan menghadiri rapat di Istana Negara.", skor: 5 },
+                    { teks: "Ia membeli jeruk Bali dan pisang Ambon di pasar tradisional.", skor: 0 },
+                    { teks: "Rombongan wisatawan itu berlayar menyeberangi selat Sunda.", skor: 0 },
+                    { teks: "Kita harus bangga menggunakan Bahasa Indonesia dalam forum resmi.", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "10. Pasal 33 ayat (3) UUD Negara Republik Indonesia Tahun 1945 menegaskan bahwa bumi dan air dan kekayaan alam yang terkandung di dalamnya dikuasai oleh negara dan dipergunakan untuk sebesar-besar kemakmuran rakyat. Ketentuan tersebut merupakan wujud pengamalan Pancasila sila ke...",
+                pilihan: [
+                    { teks: "Pertama", skor: 0 },
+                    { teks: "Kedua", skor: 0 },
+                    { teks: "Ketiga", skor: 0 },
+                    { teks: "Keempat", skor: 0 },
+                    { teks: "Kelima", skor: 5 }
+                ]
+            },
+                        {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "11. Dalam sidang BPUPKI tanggal 1 Juni 1945, Ir. Soekarno menyampaikan pidato mengenai dasar negara yang kemudian dikenal sebagai hari lahir Pancasila. Prinsip kelima yang diusulkan Soekarno dalam pidato tersebut adalah...",
+                pilihan: [
+                    { teks: "Kebangsaan Indonesia", skor: 0 },
+                    { teks: "Internasionalisme atau peri kemanusiaan", skor: 0 },
+                    { teks: "Mufakat atau demokrasi", skor: 0 },
+                    { teks: "Kesejahteraan sosial", skor: 0 },
+                    { teks: "Ketuhanan yang berkebudayaan", skor: 5 }
+                ]
+            },
+            {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "12. Berdasarkan UUD Negara Republik Indonesia Tahun 1945 hasil amandemen, apabila Presiden dan Wakil Presiden mangkat, berhenti, diberhentikan, atau tidak dapat melakukan kewajibannya dalam masa jabatannya secara bersamaan, maka pelaksana tugas kepresidenan adalah...",
+                pilihan: [
+                    { teks: "Ketua MPR, Ketua DPR, dan Ketua Mahkamah Agung secara bersama-sama", skor: 0 },
+                    { teks: "Menteri Luar Negeri, Menteri Dalam Negeri, dan Menteri Pertahanan secara bersama-sama", skor: 5 },
+                    { teks: "Menteri Sekretaris Negara, Menteri Pertahanan, dan Panglima TNI", skor: 0 },
+                    { teks: "Ketua MPR bersama-sama dengan Menteri Dalam Negeri dan Menteri Hukum", skor: 0 },
+                    { teks: "Wakil Ketua MPR dan Pimpinan DPR melalui sidang paripurna", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "13. Fenomena maraknya penggunaan produk luar negeri di kalangan generasi muda berpotensi melemahkan daya saing UMKM lokal. Upaya bela negara yang paling tepat dilakukan oleh masyarakat dalam situasi tersebut adalah...",
+                pilihan: [
+                    { teks: "Mendesak pemerintah untuk melarang seluruh barang impor masuk ke Indonesia", skor: 0 },
+                    { teks: "Mempromosikan dan bangga menggunakan produk dalam negeri sebagai wujud cinta tanah air", skor: 5 },
+                    { teks: "Mengadakan unjuk rasa menuntut penutupan pusat perbelanjaan barang impor", skor: 0 },
+                    { teks: "Membatasi kerja sama perdagangan internasional dengan negara maju", skor: 0 },
+                    { teks: "Mewajibkan seluruh ASN hanya membeli barang produksi daerahnya sendiri", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "14. Sebuah pemerintah daerah menyusun kebijakan anggaran pembangunan yang memprioritaskan pemerataan fasilitas kesehatan dan pendidikan hingga ke desa-desa terpencil yang selama ini tertinggal. Kebijakan tersebut selaras dengan pengamalan Pancasila terutama sila...",
+                pilihan: [
+                    { teks: "Ketuhanan Yang Maha Esa", skor: 0 },
+                    { teks: "Kemanusiaan yang adil dan beradab", skor: 0 },
+                    { teks: "Persatuan Indonesia", skor: 0 },
+                    { teks: "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan", skor: 0 },
+                    { teks: "Keadilan sosial bagi seluruh rakyat Indonesia", skor: 5 }
+                ]
+            },
+            {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "15. Perbedaan mendasar antara bentuk negara kesatuan (unitarisme) yang dianut Indonesia dengan bentuk negara serikat (federal) terletak pada...",
+                pilihan: [
+                    { teks: "Sistem pemilihan kepala negara yang dilakukan secara langsung oleh rakyat", skor: 0 },
+                    { teks: "Kedaulatan negara yang tidak terbagi dan hanya terdapat satu pemerintahan pusat yang memegang kekuasaan tertinggi", skor: 5 },
+                    { teks: "Adanya pembagian kekuasaan antara lembaga eksekutif, legislatif, dan yudikatif", skor: 0 },
+                    { teks: "Pemberian hak otonomi kepada pemerintah daerah untuk mengurus rumah tangganya sendiri", skor: 0 },
+                    { teks: "Keberadaan konstitusi tertulis sebagai hukum dasar tertinggi di negara tersebut", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "16. Sumpah Pemuda pada tanggal 28 Oktober 1928 menjadi tonggak penting persatuan bangsa karena berhasil mengubah sifat perjuangan kemerdekaan Indonesia dari yang sebelumnya bersifat...",
+                pilihan: [
+                    { teks: "Diplomatis menjadi perjuangan bersenjata secara serentak", skor: 0 },
+                    { teks: "Kedaerahan menjadi perjuangan yang bersifat nasional dan terorganisasi", skor: 5 },
+                    { teks: "Kooperatif menjadi non-kooperatif terhadap pemerintah kolonial", skor: 0 },
+                    { teks: "Terbuka menjadi gerakan bawah tanah yang bersifat rahasia", skor: 0 },
+                    { teks: "Elitis menjadi gerakan yang dipimpin sepenuhnya oleh golongan petani", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "17. Dalam rangka menjaga integritas birokrasi, seorang ASN dilarang menerima gratifikasi yang berhubungan dengan jabatannya. Namun, apabila dalam kondisi tertentu seorang ASN terpaksa menerima gratifikasi yang tidak dapat ditolak, langkah wajib yang harus dilakukan sesuai ketentuan KPK adalah...",
+                pilihan: [
+                    { teks: "Menyumbangkan barang tersebut ke panti asuhan atas nama pribadi", skor: 0 },
+                    { teks: "Mengembalikan barang tersebut kepada pemberi setelah masa proyek selesai", skor: 0 },
+                    { teks: "Melaporkan penerimaan gratifikasi tersebut kepada KPK paling lambat 30 hari kerja sejak tanggal diterima", skor: 5 },
+                    { teks: "Menyerahkan barang tersebut kepada atasan langsung untuk digunakan sebagai inventaris kantor", skor: 0 },
+                    { teks: "Menyimpannya di kantor sebagai barang bukti tanpa perlu melaporkannya", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "18. Cermati kalimat berikut: 'Para hadirin sekalian dimohon berdiri sejenak untuk menyanyikan lagu kebangsaan Indonesia Raya.' Perbaikan kalimat tersebut agar menjadi kalimat efektif sesuai kaidah Bahasa Indonesia yang baku adalah...",
+                pilihan: [
+                    { teks: "Hadirin dimohon berdiri sejenak untuk menyanyikan lagu kebangsaan Indonesia Raya.", skor: 5 },
+                    { teks: "Para hadirin dimohon berdiri sejenak untuk menyanyikan lagu kebangsaan Indonesia Raya.", skor: 0 },
+                    { teks: "Hadirin sekalian dimohon untuk berdiri sejenak menyanyikan lagu Indonesia Raya.", skor: 0 },
+                    { teks: "Kepada para hadirin dimohon berdiri sejenak untuk menyanyikan lagu Indonesia Raya.", skor: 0 },
+                    { teks: "Semua hadirin sekalian dimohon berdiri untuk menyanyikan lagu kebangsaan Indonesia Raya.", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "19. Makna warna merah dan putih pada bendera negara Sang Merah Putih serta semboyan Bhinneka Tunggal Ika sebagai identitas nasional diatur secara resmi dalam...",
+                pilihan: [
+                    { teks: "Undang-Undang Nomor 24 Tahun 2009", skor: 5 },
+                    { teks: "Undang-Undang Nomor 20 Tahun 2023", skor: 0 },
+                    { teks: "Undang-Undang Nomor 39 Tahun 1999", skor: 0 },
+                    { teks: "Undang-Undang Nomor 23 Tahun 2014", skor: 0 },
+                    { teks: "Undang-Undang Nomor 14 Tahun 2008", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "20. Prinsip wawasan nusantara memandang kepulauan Indonesia sebagai satu kesatuan politik, ekonomi, sosial budaya, dan pertahanan keamanan. Implementasi wawasan nusantara dalam bidang pertahanan dan keamanan adalah...",
+                pilihan: [
+                    { teks: "Pemerataan pembangunan infrastruktur transportasi di seluruh wilayah perbatasan", skor: 0 },
+                    { teks: "Ancaman terhadap satu pulau atau satu daerah pada hakikatnya merupakan ancaman terhadap seluruh bangsa dan negara", skor: 5 },
+                    { teks: "Kekayaan wilayah nusantara baik potensial maupun efektif adalah modal milik bersama bangsa", skor: 0 },
+                    { teks: "Budaya Indonesia pada hakikatnya adalah satu dengan corak ragam budaya yang memperkaya budaya bangsa", skor: 0 },
+                    { teks: "Seluruh kepulauan nusantara merupakan satu kesatuan hukum yang mengabdi pada kepentingan nasional", skor: 0 }
+                ]
+            },
+                        {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "21. Dalam dinamika ketatanegaraan Indonesia, Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 telah mengalami empat kali perubahan (amandemen) pada kurun waktu 1999–2002. Kesepakatan dasar MPR dalam melakukan perubahan UUD 1945 tersebut salah satunya adalah...",
+                pilihan: [
+                    { teks: "Mengubah Pembukaan UUD 1945 agar sesuai dengan perkembangan zaman", skor: 0 },
+                    { teks: "Mengubah bentuk negara kesatuan menjadi negara serikat", skor: 0 },
+                    { teks: "Mempertegas sistem pemerintahan presidensial", skor: 5 },
+                    { teks: "Menghapuskan penjelasan UUD 1945 dan menggantinya dengan ketetapan MPR", skor: 0 },
+                    { teks: "Mengembalikan kedudukan MPR sebagai lembaga tertinggi negara", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "22. Seorang kepala desa mengalokasikan sebagian dana desa untuk membangun pusat pelatihan keterampilan digital bagi pemuda setempat agar mampu memasarkan hasil pertanian secara daring. Kebijakan tersebut mencerminkan nilai Pancasila terutama sila...",
+                pilihan: [
+                    { teks: "Ketuhanan Yang Maha Esa", skor: 0 },
+                    { teks: "Kemanusiaan yang adil dan beradab", skor: 0 },
+                    { teks: "Persatuan Indonesia", skor: 0 },
+                    { teks: "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan", skor: 0 },
+                    { teks: "Keadilan sosial bagi seluruh rakyat Indonesia", skor: 5 }
+                ]
+            },
+            {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "23. Ancaman non-militer di era digital berupa penyebaran berita bohong (hoaks) dan ujaran kebencian yang dapat memecah belah persatuan bangsa merupakan tantangan serius bagi keutuhan NKRI. Perwujudan sikap bela negara seorang ASN dalam menghadapi situasi tersebut adalah...",
+                pilihan: [
+                    { teks: "Menutup seluruh akun media sosial pribadi agar terhindar dari informasi hoaks", skor: 0 },
+                    { teks: "Melakukan literasi digital, memverifikasi kebenaran informasi sebelum menyebarkannya, dan mengedukasi masyarakat", skor: 5 },
+                    { teks: "Memblokir semua rekan kerja yang memiliki perbedaan pandangan politik di media sosial", skor: 0 },
+                    { teks: "Menyerahkan sepenuhnya penanganan hoaks kepada aparat kepolisian tanpa ikut campur", skor: 0 },
+                    { teks: "Membagikan ulang informasi yang viral agar masyarakat segera mengetahuinya", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "24. Berdasarkan Pasal 22E ayat (2) UUD Negara Republik Indonesia Tahun 1945, pemilihan umum diselenggarakan untuk memilih anggota...",
+                pilihan: [
+                    { teks: "DPR, DPD, Presiden dan Wakil Presiden, serta DPRD", skor: 5 },
+                    { teks: "MPR, DPR, DPD, serta Presiden dan Wakil Presiden", skor: 0 },
+                    { teks: "DPR, DPRD, Gubernur, serta Bupati/Wali Kota", skor: 0 },
+                    { teks: "Presiden dan Wakil Presiden, DPR, serta Hakim Konstitusi", skor: 0 },
+                    { teks: "DPR, DPD, MPR, serta Kepala Daerah", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "25. Organisasi pergerakan nasional pertama yang didirikan pada tanggal 20 Mei 1908 dan menjadi tonggak awal kebangkitan nasional Indonesia adalah...",
+                pilihan: [
+                    { teks: "Sarekat Islam", skor: 0 },
+                    { teks: "Indische Partij", skor: 0 },
+                    { teks: "Budi Utomo", skor: 5 },
+                    { teks: "Perhimpunan Indonesia", skor: 0 },
+                    { teks: "Partai Nasional Indonesia", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "26. Dalam menjalankan tugas pemeriksaan pengelolaan dan tanggung jawab keuangan negara, Badan Pemeriksa Keuangan (BPK) menyerahkan hasil pemeriksaannya kepada...",
+                pilihan: [
+                    { teks: "Presiden, Wakil Presiden, dan Menteri Keuangan", skor: 0 },
+                    { teks: "DPR, DPD, dan DPRD sesuai dengan kewenangannya", skor: 5 },
+                    { teks: "Mahkamah Agung, Mahkamah Konstitusi, dan Komisi Yudisial", skor: 0 },
+                    { teks: "Komisi Pemberantasan Korupsi dan Kejaksaan Agung", skor: 0 },
+                    { teks: "Majelis Permusyawaratan Rakyat dan Dewan Pertimbangan Presiden", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "27. Sebuah perusahaan swasta menawarkan fasilitas liburan gratis kepada keluarga seorang pejabat dinas perizinan setelah perusahaan tersebut memperoleh izin usaha secara sah sesuai prosedur. Apabila pejabat tersebut menolak fasilitas tersebut, ia telah menerapkan nilai integritas...",
+                pilihan: [
+                    { teks: "Kerja keras", skor: 0 },
+                    { teks: "Kesederhanaan", skor: 0 },
+                    { teks: "Kejujuran", skor: 5 },
+                    { teks: "Kepedulian", skor: 0 },
+                    { teks: "Kedisiplinan", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "28. Cermati kalimat berikut: 'Pemerintah terus berupaya meningkatkan kwalitas pelayanan publik melalui sistem digitalisasi yang terintegrasi.' Kata tidak baku dalam kalimat tersebut beserta perbaikannya yang tepat adalah...",
+                pilihan: [
+                    { teks: "sistem seharusnya sistim", skor: 0 },
+                    { teks: "kwalitas seharusnya kualitas", skor: 5 },
+                    { teks: "digitalisasi seharusnya digitalisai", skor: 0 },
+                    { teks: "terintegrasi seharusnya terintergrasi", skor: 0 },
+                    { teks: "publik seharusnya pubik", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "29. Semangat nasionalisme yang dilandasi oleh kesadaran bahwa bangsa Indonesia merupakan bagian dari seluruh umat manusia sehingga menjunjung tinggi nilai kemanusiaan dan kerja sama antarbangsa merupakan perwujudan hubungan antara...",
+                pilihan: [
+                    { teks: "Sila pertama dan sila kedua Pancasila", skor: 0 },
+                    { teks: "Sila kedua dan sila ketiga Pancasila", skor: 5 },
+                    { teks: "Sila ketiga dan sila keempat Pancasila", skor: 0 },
+                    { teks: "Sila keempat dan sila kelima Pancasila", skor: 0 },
+                    { teks: "Sila pertama dan sila kelima Pancasila", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TWK",
+                labelSubtes: "Tes Wawasan Kebangsaan (TWK)",
+                pertanyaan: "30. Penulisan tanda baca dan kata depan yang paling tepat sesuai kaidah Ejaan Bahasa Indonesia yang Disempurnakan (EYD V) adalah...",
+                pilihan: [
+                    { teks: "Surat tugas itu telah di tanda tangani oleh Kepala Dinas kemarin.", skor: 0 },
+                    { teks: "Para peserta ujian CAT diharap hadir 60 menit sebelum tes dimulai.", skor: 5 },
+                    { teks: "Buku panduan tersebut disimpan didalam lemari arsip kantor.", skor: 0 },
+                    { teks: "Rapat koordinasi akan dilaksanakan di aula lantai 2, pada hari Selasa.", skor: 0 },
+                    { teks: "Dimana pun kita bertugas kita harus tetap menjaga nama baik instansi.", skor: 0 }
+                ]
+            },
+
+
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Verbal",
+                pertanyaan: "31. KERING : LEMBAP = ... : ...",
+                pilihan: [
+                    { teks: "Gelap : Gulita", skor: 0 },
+                    { teks: "Terang : Benderang", skor: 0 },
+                    { teks: "Panas : Dingin", skor: 5 },
+                    { teks: "Basah : Hujan", skor: 0 },
+                    { teks: "Gersang : Tandus", skor: 0 }
+                ]
+            },
+                        {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Verbal",
+                pertanyaan: "32. HAKIM : PENGADILAN = ... : ...",
+                pilihan: [
+                    { teks: "Dokter : Stetoskop", skor: 0 },
+                    { teks: "Guru : Murid", skor: 0 },
+                    { teks: "Koki : Restoran", skor: 5 },
+                    { teks: "Nelayan : Ikan", skor: 0 },
+                    { teks: "Penulis : Buku", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Verbal",
+                pertanyaan: "33. Jika cuaca cerah, maka Rudi pergi memancing. Hari ini Rudi tidak pergi memancing. Kesimpulan yang paling tepat adalah...",
+                pilihan: [
+                    { teks: "Hari ini hujan lebat", skor: 0 },
+                    { teks: "Hari ini cuaca tidak cerah", skor: 5 },
+                    { teks: "Rudi sedang sakit", skor: 0 },
+                    { teks: "Cuaca cerah tetapi Rudi malas", skor: 0 },
+                    { teks: "Rudi pergi ke tempat lain", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Verbal",
+                pertanyaan: "34. Dalam suatu lomba lari, finis lebih awal berarti peringkat lebih baik. Rina finis sebelum Sinta, tetapi setelah Tono. Dina finis sebelum Tono, sedangkan Mira finis setelah Sinta. Peserta yang meraih peringkat kedua adalah...",
+                pilihan: [
+                    { teks: "Dina", skor: 0 },
+                    { teks: "Tono", skor: 5 },
+                    { teks: "Rina", skor: 0 },
+                    { teks: "Sinta", skor: 0 },
+                    { teks: "Mira", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Numerik",
+                pertanyaan: "35. Nilai dari (0,75 × 160) - (2/5 × 150) + 15 adalah...",
+                pilihan: [
+                    { teks: "65", skor: 0 },
+                    { teks: "75", skor: 5 },
+                    { teks: "85", skor: 0 },
+                    { teks: "95", skor: 0 },
+                    { teks: "105", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Numerik",
+                pertanyaan: "36. Tentukan dua angka berikutnya dari pola deret berikut: 3, 5, 9, 15, 23, 33, ..., ...",
+                pilihan: [
+                    { teks: "43, 55", skor: 0 },
+                    { teks: "45, 57", skor: 0 },
+                    { teks: "45, 59", skor: 5 },
+                    { teks: "47, 61", skor: 0 },
+                    { teks: "44, 56", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Numerik",
+                pertanyaan: "37. Harga sebuah tas setelah mendapat diskon 20% adalah Rp240.000,00. Harga awal tas tersebut sebelum diskon adalah...",
+                pilihan: [
+                    { teks: "Rp280.000,00", skor: 0 },
+                    { teks: "Rp288.000,00", skor: 0 },
+                    { teks: "Rp300.000,00", skor: 5 },
+                    { teks: "Rp320.000,00", skor: 0 },
+                    { teks: "Rp360.000,00", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Numerik",
+                pertanyaan: "38. Rata-rata nilai ujian 8 orang siswa adalah 75. Jika nilai seorang siswa yang baru menyusul ujian digabungkan, rata-ratanya menjadi 76. Nilai siswa yang baru bergabung tersebut adalah...",
+                pilihan: [
+                    { teks: "80", skor: 0 },
+                    { teks: "82", skor: 0 },
+                    { teks: "84", skor: 5 },
+                    { teks: "85", skor: 0 },
+                    { teks: "86", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Numerik",
+                pertanyaan: "39. Diketahui P = 3/8 dari 64 dan Q = 40% dari 60. Hubungan kuantitatif yang tepat antara P dan Q adalah...",
+                pilihan: [
+                    { teks: "P > Q", skor: 0 },
+                    { teks: "P < Q", skor: 0 },
+                    { teks: "P = Q", skor: 5 },
+                    { teks: "P = 2Q", skor: 0 },
+                    { teks: "Hubungan P dan Q tidak dapat ditentukan", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Figural",
+                pertanyaan: "40. Perhatikan deret perubahan jumlah sisi bangun datar berikut: [ Segitiga (3) ] → [ Segiempat (4) ] → [ Segienam (6) ] → [ Segisembilan (9) ] → ... Bangun datar berikutnya yang tepat melanjutkan pola penambahan sisi tersebut adalah...",
+                pilihan: [
+                    { teks: "Segisepuluh (10 sisi)", skor: 0 },
+                    { teks: "Segisebelas (11 sisi)", skor: 0 },
+                    { teks: "Segiduabelas (12 sisi)", skor: 0 },
+                    { teks: "Segitigabelas (13 sisi)", skor: 5 },
+                    { teks: "Segilimablas (15 sisi)", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Figural",
+                pertanyaan: "41. Perhatikan pola pencerminan horizontal (kiri-kanan) pada susunan simbol berikut: [ ◄  ■  ▲  ► ] jika dicerminkan terhadap cermin datar vertikal di sebelah kanannya akan menghasilkan susunan...",
+                pilihan: [
+                    { teks: "[ ◄  ▲  ■  ► ]", skor: 5 },
+                    { teks: "[ ►  ▲  ■  ◄ ]", skor: 0 },
+                    { teks: "[ ◄  ■  ▲  ► ]", skor: 0 },
+                    { teks: "[ ►  ■  ▲  ◄ ]", skor: 0 },
+                    { teks: "[ ▲  ■  ◄  ► ]", skor: 0 }
+                ]
+            },
+
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Verbal",
+                pertanyaan: "42. Semua ASN wajib menjunjung tinggi netralitas. Sebagian peserta seminar adalah ASN. Kesimpulan yang paling tepat adalah...",
+                pilihan: [
+                    { teks: "Semua peserta seminar wajib menjunjung tinggi netralitas", skor: 0 },
+                    { teks: "Sebagian peserta seminar wajib menjunjung tinggi netralitas", skor: 5 },
+                    { teks: "Semua ASN adalah peserta seminar", skor: 0 },
+                    { teks: "Sebagian ASN tidak wajib menjunjung tinggi netralitas", skor: 0 },
+                    { teks: "Peserta seminar yang bukan ASN tidak netral", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Verbal",
+                pertanyaan: "43. Lima orang peserta ujian (Andi, Budi, Citra, Dedi, dan Eka) duduk berderet dalam satu baris. Budi duduk di sebelah kiri Andi, tetapi di sebelah kanan Citra. Eka duduk di ujung paling kanan dan bersebelahan dengan Dedi. Urutan duduk dari paling kiri ke paling kanan adalah...",
+                pilihan: [
+                    { teks: "Citra - Budi - Andi - Dedi - Eka", skor: 5 },
+                    { teks: "Budi - Citra - Andi - Dedi - Eka", skor: 0 },
+                    { teks: "Citra - Andi - Budi - Dedi - Eka", skor: 0 },
+                    { teks: "Andi - Budi - Citra - Eka - Dedi", skor: 0 },
+                    { teks: "Citra - Budi - Dedi - Andi - Eka", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Numerik",
+                pertanyaan: "44. Hasil dari 37,5% dari 240 ditambah 0,25 × 80 adalah...",
+                pilihan: [
+                    { teks: "90", skor: 0 },
+                    { teks: "100", skor: 0 },
+                    { teks: "110", skor: 5 },
+                    { teks: "120", skor: 0 },
+                    { teks: "130", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Numerik",
+                pertanyaan: "45. Tentukan angka selanjutnya dari barisan bilangan berikut: 4, 6, 10, 16, 24, 34, ...",
+                pilihan: [
+                    { teks: "42", skor: 0 },
+                    { teks: "44", skor: 0 },
+                    { teks: "46", skor: 5 },
+                    { teks: "48", skor: 0 },
+                    { teks: "50", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Numerik",
+                pertanyaan: "46. Sebuah kendaraan menempuh jarak 180 km dalam waktu 2 jam 30 menit. Jika kendaraan tersebut melaju dengan kecepatan rata-rata yang sama, waktu yang dibutuhkan untuk menempuh jarak 252 km adalah...",
+                pilihan: [
+                    { teks: "3 jam 15 menit", skor: 0 },
+                    { teks: "3 jam 30 menit", skor: 5 },
+                    { teks: "3 jam 45 menit", skor: 0 },
+                    { teks: "4 jam 00 menit", skor: 0 },
+                    { teks: "4 jam 15 menit", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Numerik",
+                pertanyaan: "47. Diketahui X = (1/4 + 1/5) dan Y = 0,45. Hubungan yang benar antara nilai X dan Y adalah...",
+                pilihan: [
+                    { teks: "X > Y", skor: 0 },
+                    { teks: "X < Y", skor: 0 },
+                    { teks: "X = Y", skor: 5 },
+                    { teks: "X = 2Y", skor: 0 },
+                    { teks: "Hubungan X dan Y tidak dapat ditentukan", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Figural",
+                pertanyaan: "48. Perhatikan urutan pola simbol berikut: [ ▲ ■ ● ]  →  [ ● ▲ ■ ]  →  [ ■ ● ▲ ]  →  ... Susunan simbol berikutnya yang tepat sesuai pola rotasi di atas adalah...",
+                pilihan: [
+                    { teks: "[ ▲ ■ ● ]", skor: 5 },
+                    { teks: "[ ■ ▲ ● ]", skor: 0 },
+                    { teks: "[ ● ■ ▲ ]", skor: 0 },
+                    { teks: "[ ▲ ● ■ ]", skor: 0 },
+                    { teks: "[ ● ▲ ■ ]", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Figural",
+                pertanyaan: "49. Manakah dari pasangan bangun datar berikut yang memiliki hubungan analogi yang sama dengan: 'Persegi : Kubus'?",
+                pilihan: [
+                    { teks: "Segitiga : Limas Segiempat", skor: 0 },
+                    { teks: "Lingkaran : Bola", skor: 5 },
+                    { teks: "Persegi Panjang : Prisma Segitiga", skor: 0 },
+                    { teks: "Trapesium : Kerucut", skor: 0 },
+                    { teks: "Belah Ketupat : Tabung", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Figural",
+                pertanyaan: "50. Perhatikan deret pola pertambahan elemen berikut: [ ★ ] (1 bintang) → [ ★ ◆ ◆ ] (1 bintang, 2 wajik) → [ ★ ◆ ◆ ● ● ● ] (1 bintang, 2 wajik, 3 lingkaran). Elemen keempat yang tepat melanjutkan pola tersebut adalah...",
+                pilihan: [
+                    { teks: "[ ★ ◆ ◆ ● ● ● ▲ ▲ ▲ ]", skor: 0 },
+                    { teks: "[ ★ ◆ ◆ ● ● ● ▲ ▲ ▲ ▲ ]", skor: 5 },
+                    { teks: "[ ★ ★ ◆ ◆ ● ● ● ▲ ▲ ▲ ▲ ]", skor: 0 },
+                    { teks: "[ ★ ◆ ◆ ◆ ● ● ● ▲ ▲ ▲ ▲ ]", skor: 0 },
+                    { teks: "[ ◆ ◆ ● ● ● ▲ ▲ ▲ ▲ ]", skor: 0 }
+                ]
+            },
+
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU)",
+                pertanyaan: "51. Semua pegawai di instansi X wajib mengikuti apel pagi. Sebagian pegawai di instansi X menggunakan transportasi umum. Kesimpulan yang paling tepat adalah...",
+                pilihan: [
+                    { teks: "Semua pegawai yang menggunakan transportasi umum tidak mengikuti apel pagi", skor: 0 },
+                    { teks: "Sebagian pegawai yang wajib mengikuti apel pagi menggunakan transportasi umum", skor: 5 },
+                    { teks: "Semua pegawai di instansi X menggunakan transportasi umum", skor: 0 },
+                    { teks: "Sebagian pegawai tidak wajib mengikuti apel pagi", skor: 0 },
+                    { teks: "Pegawai yang tidak menggunakan transportasi umum tidak ikut apel pagi", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU)",
+                pertanyaan: "52. Suatu proyek pembangunan dapat diselesaikan oleh 12 pekerja dalam waktu 20 hari. Jika proyek tersebut harus selesai dalam waktu 15 hari, berapa banyak tambahan pekerja yang diperlukan?",
+                pilihan: [
+                    { teks: "3 pekerja", skor: 0 },
+                    { teks: "4 pekerja", skor: 5 },
+                    { teks: "6 pekerja", skor: 0 },
+                    { teks: "15 pekerja", skor: 0 },
+                    { teks: "16 pekerja", skor: 0 }
+                ]
+            },
+                        {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Verbal",
+                pertanyaan: "53. KOMPONIS : SIMFONI = ... : ...",
+                pilihan: [
+                    { teks: "Sutradara : Film", skor: 5 },
+                    { teks: "Aktor : Panggung", skor: 0 },
+                    { teks: "Penyanyi : Mikrofon", skor: 0 },
+                    { teks: "Pelukis : Kanvas", skor: 0 },
+                    { teks: "Penerbit : Naskah", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Verbal",
+                pertanyaan: "54. Jika lulus seleksi administrasi, maka peserta berhak mengikuti ujian SKD. Jika mengikuti ujian SKD, maka peserta wajib membawa kartu ujian. Andri tidak membawa kartu ujian. Kesimpulan yang paling tepat adalah...",
+                pilihan: [
+                    { teks: "Andri lulus seleksi administrasi tetapi lupa membawa kartu", skor: 0 },
+                    { teks: "Andri tidak mengikuti ujian SKD", skor: 5 },
+                    { teks: "Andri bukan peserta seleksi CPNS", skor: 0 },
+                    { teks: "Sebagian peserta tidak membawa kartu ujian", skor: 0 },
+                    { teks: "Andri mengikuti ujian SKD tanpa kartu ujian", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Verbal",
+                pertanyaan: "55. Semua pegawai negeri sipil memiliki NIP. Sebagian warga Desa Sukamaju adalah pegawai negeri sipil. Kesimpulan yang sah adalah...",
+                pilihan: [
+                    { teks: "Semua warga Desa Sukamaju memiliki NIP", skor: 0 },
+                    { teks: "Sebagian warga Desa Sukamaju tidak memiliki NIP karena bukan pegawai negeri", skor: 0 },
+                    { teks: "Sebagian warga Desa Sukamaju memiliki NIP", skor: 5 },
+                    { teks: "Semua yang memiliki NIP adalah warga Desa Sukamaju", skor: 0 },
+                    { teks: "Tidak ada warga Desa Sukamaju yang memiliki NIP", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Verbal",
+                pertanyaan: "56. Empat orang staf (Rani, Siska, Tari, dan Udin) ditugaskan piket pada hari Senin hingga Kamis, masing-masing satu hari. Tari bertugas setelah Siska. Udin bertugas sebelum Rani, tetapi setelah Tari. Urutan jadwal piket dari hari Senin hingga Kamis yang benar adalah...",
+                pilihan: [
+                    { teks: "Siska - Tari - Udin - Rani", skor: 5 },
+                    { teks: "Tari - Siska - Udin - Rani", skor: 0 },
+                    { teks: "Siska - Udin - Tari - Rani", skor: 0 },
+                    { teks: "Udin - Siska - Tari - Rani", skor: 0 },
+                    { teks: "Siska - Tari - Rani - Udin", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Numerik",
+                pertanyaan: "57. Hasil dari (2,4 × 5) + (3/4 × 48) - 18 adalah...",
+                pilihan: [
+                    { teks: "26", skor: 0 },
+                    { teks: "28", skor: 0 },
+                    { teks: "30", skor: 5 },
+                    { teks: "32", skor: 0 },
+                    { teks: "34", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Numerik",
+                pertanyaan: "58. Tentukan angka selanjutnya dari deret bilangan berikut: 2, 6, 12, 20, 30, 42, ...",
+                pilihan: [
+                    { teks: "52", skor: 0 },
+                    { teks: "54", skor: 0 },
+                    { teks: "56", skor: 5 },
+                    { teks: "58", skor: 0 },
+                    { teks: "60", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Numerik",
+                pertanyaan: "59. Tentukan dua angka berikutnya dari pola deret larik ganda berikut: 5, 20, 8, 17, 11, 14, 14, ..., ...",
+                pilihan: [
+                    { teks: "11, 17", skor: 5 },
+                    { teks: "17, 11", skor: 0 },
+                    { teks: "12, 16", skor: 0 },
+                    { teks: "10, 18", skor: 0 },
+                    { teks: "11, 16", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Numerik",
+                pertanyaan: "60. Perbandingan usia Ayah dan Budi saat ini adalah 7 : 2. Jika selisih usia mereka adalah 30 tahun, maka usia Budi 5 tahun yang akan datang adalah...",
+                pilihan: [
+                    { teks: "12 tahun", skor: 0 },
+                    { teks: "15 tahun", skor: 0 },
+                    { teks: "17 tahun", skor: 5 },
+                    { teks: "19 tahun", skor: 0 },
+                    { teks: "22 tahun", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Numerik",
+                pertanyaan: "61. Sebuah toko memberikan diskon bertingkat sebesar 20% + 10% untuk sebuah jaket seharga Rp500.000,00. Harga akhir yang harus dibayar pembeli adalah...",
+                pilihan: [
+                    { teks: "Rp350.000,00", skor: 0 },
+                    { teks: "Rp360.000,00", skor: 5 },
+                    { teks: "Rp370.000,00", skor: 0 },
+                    { teks: "Rp380.000,00", skor: 0 },
+                    { teks: "Rp400.000,00", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Numerik",
+                pertanyaan: "62. Diketahui A adalah luas persegi dengan panjang sisi 12 cm, dan B adalah luas persegi panjang dengan panjang 16 cm dan lebar 9 cm. Hubungan yang tepat antara A dan B adalah...",
+                pilihan: [
+                    { teks: "A > B", skor: 0 },
+                    { teks: "A < B", skor: 0 },
+                    { teks: "A = B", skor: 5 },
+                    { teks: "A = 2B", skor: 0 },
+                    { teks: "Hubungan A dan B tidak dapat ditentukan", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Figural",
+                pertanyaan: "63. Manakah dari pasangan simbol berikut yang memiliki hubungan ketidaksamaan (berbeda pola dari keempat lainnya)?",
+                pilihan: [
+                    { teks: "[ ▲  ▼ ] (Atas - Bawah)", skor: 0 },
+                    { teks: "[ ◄  ► ] (Kiri - Kanan)", skor: 0 },
+                    { teks: "[ ↗  ↙ ] (Serong Kanan Atas - Serong Kiri Bawah)", skor: 0 },
+                    { teks: "[ ↖  ↘ ] (Serong Kiri Atas - Serong Kanan Bawah)", skor: 0 },
+                    { teks: "[ ▲  ► ] (Atas - Kanan)", skor: 5 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Figural",
+                pertanyaan: "64. Perhatikan deret perubahan warna dan bentuk simbol berikut: [ ○ □ ○ ] → [ ● ■ ● ] → [ ○ □ ○ □ ] → [ ● ■ ● ■ ] → ... Susunan berikutnya yang melanjutkan pola selang-seling hitam-putih serta penambahan satu bangun adalah...",
+                pilihan: [
+                    { teks: "[ ○ □ ○ □ ○ ]", skor: 5 },
+                    { teks: "[ ● ■ ● ■ ● ]", skor: 0 },
+                    { teks: "[ □ ○ □ ○ □ ]", skor: 0 },
+                    { teks: "[ ○ □ ○ □ ]", skor: 0 },
+                    { teks: "[ ● ■ ● ■ ]", skor: 0 }
+                ]
+            },
+            {
+                subtes: "TIU",
+                labelSubtes: "Tes Intelegensia Umum (TIU) - Figural",
+                pertanyaan: "65. Jika sebuah kubus memiliki sisi-sisi berhadapan: Atas berhadapan dengan Bawah, Depan berhadapan dengan Belakang, serta Kiri berhadapan dengan Kanan. Apabila sisi Atas bergambar Bintang (★), sisi Depan bergambar Lingkaran (●), dan sisi Kiri bergambar Segitiga (▲), maka sisi yang berhadapan dengan sisi Bawah adalah...",
+                pilihan: [
+                    { teks: "Sisi bergambar Lingkaran (●)", skor: 0 },
+                    { teks: "Sisi bergambar Segitiga (▲)", skor: 0 },
+                    { teks: "Sisi bergambar Bintang (★)", skor: 5 },
+                    { teks: "Sisi Belakang kubus", skor: 0 },
+                    { teks: "Sisi Kanan kubus", skor: 0 }
+                ]
+            },
+                        {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Pelayanan Publik",
+                pertanyaan: "66. Saat jam pelayanan hampir berakhir, datang seorang warga penyandang disabilitas yang membutuhkan bantuan pengurusan dokumen administrasi kependudukan yang mendesak. Sikap Anda sebagai petugas pelayanan adalah...",
+                pilihan: [
+                    { teks: "Memintanya datang kembali esok hari karena loket pelayanan sudah akan ditutup", skor: 1 },
+                    { teks: "Tetap melayaninya dengan ramah, sigap, dan memprioritaskan kenyamanannya hingga proses selesai", skor: 5 },
+                    { teks: "Menerima berkasnya saja namun baru akan memprosesnya pada hari kerja berikutnya", skor: 3 },
+                    { teks: "Menyarankannya untuk meminta anggota keluarganya yang lain mengurus secara daring dari rumah", skor: 2 },
+                    { teks: "Melayaninya dengan cepat agar Anda bisa segera pulang sesuai jam kerja", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Pelayanan Publik",
+                pertanyaan: "67. Banyak masyarakat di wilayah kerja Anda yang masih kesulitan memahami alur pendaftaran layanan berbasis aplikasi baru sehingga sering terjadi kesalahan unggah dokumen. Tindakan inovatif yang paling tepat Anda lakukan adalah...",
+                pilihan: [
+                    { teks: "Menunggu masyarakat terbiasa sendiri seiring berjalannya waktu", skor: 1 },
+                    { teks: "Mengusulkan pembuatan infografis alur pendaftaran yang mudah dipahami serta meja bantuan (helpdesk) di ruang tunggu", skor: 5 },
+                    { teks: "Menegur pemohon yang salah mengunggah dokumen agar lebih teliti membaca petunjuk", skor: 2 },
+                    { teks: "Mencatat setiap kesalahan pemohon untuk dilaporkan kepada atasan pada akhir bulan", skor: 3 },
+                    { teks: "Membantu mengunggah dokumen pemohon satu per satu secara manual apabila diminta", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Jejaring Kerja",
+                pertanyaan: "68. Instansi Anda menjalin kerja sama dengan beberapa komunitas lokal untuk program pemberdayaan masyarakat. Namun, di tengah jalan terjadi kesalahpahaman komunikasi terkait pembagian peran di lapangan. Sebagai penghubung kegiatan, sikap Anda adalah...",
+                pilihan: [
+                    { teks: "Menghentikan sementara kerja sama tersebut sampai pihak komunitas meminta maaf", skor: 1 },
+                    { teks: "Segera menginisiasi pertemuan terbuka untuk meluruskan informasi dan menyepakati ulang pembagian tugas secara tertulis", skor: 5 },
+                    { teks: "Tetap menjalankan program sesuai versi instansi tanpa memedulikan keluhan komunitas", skor: 2 },
+                    { teks: "Menyerahkan sepenuhnya penyelesaian masalah tersebut kepada pimpinan instansi", skor: 3 },
+                    { teks: "Menghubungi ketua komunitas melalui telepon untuk menjelaskan posisi instansi Anda", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Sosial Budaya",
+                pertanyaan: "69. Kantor Anda mengadakan acara kebersamaan lintas bidang yang diikuti pegawai dari berbagai latar belakang suku dan agama. Dalam panitia konsumsi, terjadi perbedaan pendapat mengenai menu makanan yang akan disajikan. Pendapat Anda adalah...",
+                pilihan: [
+                    { teks: "Memilih menu yang paling murah tanpa mempertimbangkan pantangan makanan peserta", skor: 1 },
+                    { teks: "Mengusulkan penyediaan menu yang halal, beragam, dan dapat dinikmati oleh seluruh peserta tanpa terkecuali", skor: 5 },
+                    { teks: "Menyerahkan keputusan sepenuhnya kepada ketua panitia agar tidak terjadi perdebatan", skor: 3 },
+                    { teks: "Mengusulkan menu khas daerah mayoritas pegawai di kantor tersebut", skor: 2 },
+                    { teks: "Meminta setiap peserta membawa makanan masing-masing agar lebih praktis", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Sosial Budaya",
+                pertanyaan: "70. Anda ditempatkan di wilayah yang masyarakatnya sangat menjunjung tinggi musyawarah adat sebelum menjalankan program pembangunan desa. Sementara itu, instansi Anda menargetkan sosialisasi program selesai dalam waktu singkat. Sikap Anda adalah...",
+                pilihan: [
+                    { teks: "Langsung menjalankan program sesuai jadwal kantor tanpa menunggu pertemuan adat", skor: 1 },
+                    { teks: "Menghormati kearifan lokal dengan melibatkan tokoh adat sejak awal agar sosialisasi berjalan lancar dan didukung warga", skor: 5 },
+                    { teks: "Melaporkan kepada atasan bahwa program sulit dijalankan karena terhambat aturan adat setempat", skor: 2 },
+                    { teks: "Menunggu masyarakat siap baru menjadwalkan ulang sosialisasi di tahun anggaran berikutnya", skor: 3 },
+                    { teks: "Menjelaskan kepada tokoh adat bahwa program pemerintah harus didahulukan demi kepentingan bersama", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - TIK",
+                pertanyaan: "71. Instansi Anda mulai menerapkan penyimpanan dokumen kerja berbasis cloud (komputasi awan) agar dapat diakses bersama oleh tim. Anda menyadari ada beberapa dokumen rahasia negara yang tersimpan di folder terbuka yang dapat diakses siapa saja. Tindakan Anda adalah...",
+                pilihan: [
+                    { teks: "Membiarkannya karena bukan Anda yang mengunggah dokumen tersebut", skor: 1 },
+                    { teks: "Segera membatasi hak akses folder tersebut dan melaporkannya kepada administrator sistem TIK kantor", skor: 5 },
+                    { teks: "Mengunduh dokumen tersebut ke komputer pribadi lalu menghapusnya dari cloud tanpa memberi tahu siapa pun", skor: 2 },
+                    { teks: "Memberi tahu rekan satu ruangan agar berhati-hati saat membuka folder cloud", skor: 3 },
+                    { teks: "Menyampaikan temuan tersebut kepada pengunggah dokumen agar segera diperbaiki", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Profesionalisme",
+                pertanyaan: "72. Anda menemukan kekeliruan perhitungan angka pada laporan keuangan triwulan yang sudah Anda tanda tangani dan baru saja diserahkan kepada atasan, namun atasan belum sempat memeriksanya. Sikap Anda adalah...",
+                pilihan: [
+                    { teks: "Diam saja dan berharap atasan tidak menyadari kekeliruan kecil tersebut", skor: 1 },
+                    { teks: "Segera menghadap atasan untuk mengakui kekeliruan tersebut secara jujur dan menyerahkan revisi perhitungannya", skor: 5 },
+                    { teks: "Menunggu sampai atasan menanyakannya baru kemudian memperbaiki laporan tersebut", skor: 2 },
+                    { teks: "Menyalahkan sistem aplikasi pengolah angka yang sempat mengalami gangguan", skor: 3 },
+                    { teks: "Meminta bantuan staf administrasi untuk menukar dokumen di meja atasan secara diam-diam", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Profesionalisme",
+                pertanyaan: "73. Dalam menjalankan tugas verifikasi bantuan sosial, seorang kerabat dekat Anda meminta agar namanya dimasukkan ke dalam daftar penerima bantuan meskipun kondisi ekonominya tergolong mampu. Sikap Anda adalah...",
+                pilihan: [
+                    { teks: "Memasukkan namanya demi menjaga hubungan baik keluarga besar", skor: 1 },
+                    { teks: "Menolak permintaannya secara tegas namun santun serta menjelaskan kriteria penerima bantuan yang berhak", skor: 5 },
+                    { teks: "Menyarankannya untuk menghubungi rekan verifikator lain agar tidak melalui Anda", skor: 2 },
+                    { teks: "Menjanjikan akan mengusahakannya pada periode penyaluran berikutnya jika masih ada sisa kuota", skor: 3 },
+                    { teks: "Menolaknya tanpa memberikan penjelasan agar tidak memperpanjang pembicaraan", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Anti Radikalisme",
+                pertanyaan: "74. Pada saat seleksi terbuka jabatan, muncul isu bernuansa SARA yang sengaja diembuskan oleh oknum tertentu untuk menjatuhkan salah satu kandidat yang memiliki kompetensi tinggi. Sebagai ASN, sikap Anda adalah...",
+                pilihan: [
+                    { teks: "Ikut menyebarkan isu tersebut karena merasa kandidat tersebut bukan berasal dari golongan Anda", skor: 1 },
+                    { teks: "Menolak segala bentuk diskriminasi, tetap menilai secara objektif berdasarkan kompetensi dan sistem merit", skor: 5 },
+                    { teks: "Bersikap netral dengan tidak berkomentar apa pun meskipun mendengar rekan kerja membahas isu tersebut", skor: 3 },
+                    { teks: "Mengingatkan rekan kerja di sekitar Anda agar tidak mudah terprovokasi oleh isu SARA", skor: 4 },
+                    { teks: "Meminta panitia seleksi membatalkan proses seleksi karena suasana sudah tidak kondusif", skor: 2 }
+                ]
+            },
+                       {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Pelayanan Publik",
+                pertanyaan: "75. Seorang lansia datang ke loket layanan publik tempat Anda bertugas untuk mengurus surat keterangan, namun ia tampak kebingungan mengisi formulir pendaftaran digital melalui ponselnya karena keterbatasan penglihatan. Sikap Anda adalah...",
+                pilihan: [
+                    { teks: "Memintanya pulang terlebih dahulu dan kembali lagi bersama anggota keluarganya yang bisa mengoperasikan ponsel", skor: 1 },
+                    { teks: "Memberikan brosur panduan pengisian dan memintanya membacanya perlahan di ruang tunggu", skor: 2 },
+                    { teks: "Menghampirinya dengan ramah, membantu mengisikan formulir digital tersebut sesuai data yang ia sampaikan, dan memastikan prosesnya selesai", skor: 5 },
+                    { teks: "Meminta petugas keamanan untuk membantunya mengisi formulir sementara Anda tetap duduk di loket", skor: 3 },
+                    { teks: "Menjelaskan langkah-langkah pengisian secara lisan dari balik meja loket hingga ia paham", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Pelayanan Publik",
+                pertanyaan: "76. Di unit pelayanan tempat Anda bekerja, sering terjadi penumpukan berkas permohonan setiap awal bulan sehingga waktu penyelesaian melebihi standar operasional prosedur (SOP). Sebagai staf pelaksana, tindakan yang Anda ambil adalah...",
+                pilihan: [
+                    { teks: "Bekerja seperti biasa sesuai jam kerja karena penumpukan berkas di awal bulan adalah hal yang wajar", skor: 1 },
+                    { teks: "Mengeluhkan beban kerja yang tinggi kepada rekan kerja setiap kali awal bulan tiba", skor: 2 },
+                    { teks: "Membuat skala prioritas pengerjaan berkas berdasarkan urutan masuk dan mengusulkan sistem antrean terjadwal kepada atasan", skor: 5 },
+                    { teks: "Meminta pemohon untuk datang pada pertengahan bulan saja agar antrean tidak menumpuk", skor: 3 },
+                    { teks: "Menambah jam kerja mandiri untuk menyelesaikan berkas yang menumpuk agar tidak melampaui batas SOP", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Jejaring Kerja",
+                pertanyaan: "77. Anda tergabung dalam tim penyusun kebijakan lintas divisi. Salah satu anggota tim dari divisi lain memiliki gaya kerja yang sangat lambat sehingga menghambat jadwal penyelesaian draf laporan tim. Sikap Anda adalah...",
+                pilihan: [
+                    { teks: "Mengambil alih seluruh bagian pekerjaannya tanpa memberi tahu yang bersangkutan agar cepat selesai", skor: 3 },
+                    { teks: "Melaporkannya langsung kepada pimpinan proyek agar ia segera diganti dengan orang lain", skor: 2 },
+                    { teks: "Mengajaknya berdiskusi secara personal untuk menanyakan kendala yang dihadapi serta menawarkan pembagian sub-tugas yang lebih terukur", skor: 5 },
+                    { teks: "Membiarkannya saja karena setiap anggota tim harus bertanggung jawab atas bagiannya masing-masing", skor: 1 },
+                    { teks: "Mengingatkannya di dalam grup percakapan tim agar segera menyelesaikan bagiannya sesuai tenggat waktu", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Jejaring Kerja",
+                pertanyaan: "78. Saat menghadiri rapat koordinasi tingkat nasional, Anda bertemu dengan perwakilan dari beberapa instansi daerah yang memiliki program inovatif serupa dengan program yang sedang dirintis oleh unit kerja Anda. Langkah yang Anda lakukan adalah...",
+                pilihan: [
+                    { teks: "Mengamati presentasi mereka dari jauh tanpa perlu berinteraksi agar tidak terlihat meniru", skor: 2 },
+                    { teks: "Bertukar kontak, berdiskusi mengenai tantangan implementasi di lapangan, dan membuka peluang studi tiru atau kolaborasi", skor: 5 },
+                    { teks: "Mencatat seluruh materi presentasi mereka untuk langsung diterapkan di kantor tanpa koordinasi", skor: 3 },
+                    { teks: "Fokus hanya pada pemaparan dari instansi sendiri karena kondisi tiap daerah pasti berbeda", skor: 1 },
+                    { teks: "Menyapa mereka secara singkat saat jam istirahat untuk menjaga hubungan baik antarinstansi", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Sosial Budaya",
+                pertanyaan: "79. Di lingkungan tempat tinggal Anda yang majemuk, warga berencana mengadakan kerja bakti rutin pada hari Minggu pagi, bertepatan dengan jadwal ibadah pagi sebagian warga lainnya. Sebagai bagian dari pengurus lingkungan, usulan Anda adalah...",
+                pilihan: [
+                    { teks: "Tetap melaksanakan kerja bakti pada Minggu pagi dan mewajibkan seluruh warga hadir tanpa pengecualian", skor: 1 },
+                    { teks: "Mengusulkan penyesuaian jam mulai kerja bakti agar warga yang beribadah tetap dapat menjalankan ibadahnya terlebih dahulu sebelum bergabung", skor: 5 },
+                    { teks: "Membatalkan agenda kerja bakti agar tidak menimbulkan kecemburuan sosial di lingkungan", skor: 2 },
+                    { teks: "Meminta warga yang beribadah untuk mengganti ketidakhadirannya dengan iuran dana konsumsi", skor: 3 },
+                    { teks: "Mempersilakan warga yang beribadah untuk menyusul bergabung setelah kegiatan ibadah mereka selesai", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - TIK",
+                pertanyaan: "80. Instansi Anda meluncurkan aplikasi pelaporan kinerja harian berbasis web yang wajib diisi oleh seluruh pegawai. Pada hari pertama penggunaan, aplikasi sering mengalami gangguan akses (error) sehingga beberapa rekan Anda malas mengisinya. Sikap Anda adalah...",
+                pilihan: [
+                    { teks: "Ikut menunda pengisian laporan sampai aplikasi benar-benar stabil beberapa minggu kemudian", skor: 2 },
+                    { teks: "Mencatat laporan kinerja secara manual terlebih dahulu, mencoba mengakses aplikasi di luar jam sibuk, serta melaporkan kendala teknis ke tim IT", skor: 5 },
+                    { teks: "Mengeluhkan kualitas aplikasi tersebut di media sosial agar segera diperbaiki oleh pengembang", skor: 1 },
+                    { teks: "Meminta rekan kerja yang paham teknologi untuk mengisikan laporan kinerja Anda", skor: 3 },
+                    { teks: "Tetap mencoba mengakses aplikasi secara berkala hingga berhasil menyimpan laporan harian", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - TIK",
+                pertanyaan: "81. Anda diminta mengelola akun media sosial resmi instansi untuk menyebarkan informasi layanan publik. Suatu hari, kolom komentar pada unggahan resmi dipenuhi komentar negatif dan provokatif dari beberapa akun anonim. Tindakan yang paling tepat adalah...",
+                pilihan: [
+                    { teks: "Membalas komentar tersebut dengan nada emosional untuk membela reputasi instansi", skor: 1 },
+                    { teks: "Menutup seluruh kolom komentar di semua unggahan media sosial instansi secara permanen", skor: 2 },
+                    { teks: "Menyaring komentar yang mengandung ujaran kebencian sesuai pedoman moderasi, serta menjawab pertanyaan substantif secara santun dan berbasis data", skor: 5 },
+                    { teks: "Membiarkan seluruh komentar tersebut tanpa tanggapan apa pun agar tidak memicu perdebatan", skor: 3 },
+                    { teks: "Menghapus semua komentar negatif dan hanya menyisakan komentar yang memuji kinerja instansi", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Profesionalisme",
+                pertanyaan: "82. Anda ditugaskan menjadi panitia seleksi pengadaan jasa konsultansi di kantor. Salah satu peserta tender adalah perusahaan milik teman kuliah Anda yang menawarkan harga kompetitif, namun dokumen teknisnya kurang memenuhi syarat administrasi. Keputusan Anda adalah...",
+                pilihan: [
+                    { teks: "Meloloskan perusahaan teman tersebut karena kualitas kerjanya sudah Anda kenal sejak kuliah", skor: 1 },
+                    { teks: "Menggugurkan dokumen tersebut secara objektif sesuai kriteria penilaian yang berlaku dan menjaga transparansi proses seleksi", skor: 5 },
+                    { teks: "Menghubungi teman Anda secara diam-diam agar segera melengkapi dokumen sebelum rapat pleno", skor: 2 },
+                    { teks: "Meminta anggota panitia lain yang menentukan kelulusan perusahaan tersebut agar Anda tidak merasa tidak enak", skor: 3 },
+                    { teks: "Menolak dokumen tersebut namun memberikan bocoran kriteria penilaian untuk tender berikutnya", skor: 4 }
+                ]
+            },
+        
+
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP)",
+                pertanyaan: "83. Anda bertugas di loket pelayanan masyarakat. Menjelang jam istirahat, datang seorang warga lanjut usia dari daerah terpencil yang belum melengkapi salah satu berkas fotokopi persyaratan. Sikap Anda adalah...",
+                pilihan: [
+                    { teks: "Memintanya pulang dan kembali lagi besok setelah berkasnya lengkap", skor: 1 },
+                    { teks: "Menyuruhnya mencari tempat fotokopi di luar kantor sebelum loket ditutup", skor: 3 },
+                    { teks: "Membantu memfotokopikan berkasnya terlebih dahulu di kantor agar permohonannya dapat langsung diproses", skor: 5 },
+                    { teks: "Menerima berkasnya namun menunda pengerjaannya hingga minggu depan", skor: 2 },
+                    { teks: "Menjelaskan prosedur persyaratan dengan ramah dan mengarahkannya ke petugas informasi", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP)",
+                pertanyaan: "84. Dalam sebuah tim kerja, terjadi perbedaan pendapat yang cukup tajam antara dua rekan kerja Anda sehingga menghambat penyelesaian tugas bersama. Sebagai anggota tim, tindakan Anda adalah...",
+                pilihan: [
+                    { teks: "Memilih diam dan mengerjakan bagian tugas saya sendiri agar tidak terlibat konflik", skor: 2 },
+                    { teks: "Mendukung rekan yang memiliki jabatan lebih senior di tim tersebut", skor: 1 },
+                    { teks: "Melaporkan keduanya kepada pimpinan agar segera diberikan teguran", skor: 3 },
+                    { teks: "Mengajak keduanya berdiskusi secara objektif untuk mencari titik temu demi target tim", skor: 5 },
+                    { teks: "Menyarankan agar pengambilan keputusan ditunda sampai suasana mereda", skor: 4 }
+                ]
+            },
+                        {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Pelayanan Publik",
+                pertanyaan: "85. Instansi Anda sedang melakukan pemeliharaan server sistem layanan daring sehingga seluruh permohonan surat keterangan harus diproses secara manual untuk sementara waktu. Banyak pemohon mengeluh karena antrean menjadi lebih lambat dari biasanya. Sikap Anda sebagai petugas loket adalah...",
+                pilihan: [
+                    { teks: "Meminta pemohon pulang dan kembali lagi minggu depan setelah sistem daring normal kembali", skor: 1 },
+                    { teks: "Menjelaskan kondisi gangguan teknis secara transparan dengan ramah, memberikan estimasi waktu penyelesaian, serta mengoptimalkan pelayanan manual sebaik mungkin", skor: 5 },
+                    { teks: "Bekerja seperti biasa tanpa menjelaskan apa pun kepada pemohon agar tidak membuang waktu", skor: 2 },
+                    { teks: "Menyalahkan bagian IT di depan pemohon atas lambatnya proses pelayanan hari ini", skor: 3 },
+                    { teks: "Memasang pengumuman tertulis di depan loket dan melayani pemohon sesuai urutan antrean", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Jejaring Kerja",
+                pertanyaan: "86. Anda ditugaskan mewakili unit kerja dalam forum diskusi lintas kementerian untuk menyusun standar pelayanan publik terpadu. Selama diskusi berlangsung, terjadi perdebatan sengit antara dua perwakilan kementerian mengenai pembagian wewenang. Peran yang Anda ambil adalah...",
+                pilihan: [
+                    { teks: "Memilih diam saja agar tidak ikut terseret dalam perdebatan antarkementerian tersebut", skor: 2 },
+                    { teks: "Mendukung pendapat perwakilan kementerian yang memiliki hubungan paling dekat dengan instansi Anda", skor: 1 },
+                    { teks: "Menjadi penengah yang objektif dengan mengembalikan fokus diskusi pada tujuan pelayanan masyarakat dan regulasi yang berlaku", skor: 5 },
+                    { teks: "Mengusulkan agar pembahasan ditunda hingga rapat berikutnya agar suasana kembali dingin", skor: 3 },
+                    { teks: "Mencatat seluruh argumen kedua belah pihak untuk dilaporkan kepada pimpinan unit kerja Anda", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Sosial Budaya",
+                pertanyaan: "87. Unit kerja Anda menerima beberapa pegawai baru dari berbagai daerah dengan logat bicara dan kebiasaan berkomunikasi yang berbeda-beda. Terkadang terjadi salah paham kecil akibat perbedaan intonasi bicara yang terdengar keras padahal maksudnya biasa saja. Sikap Anda adalah...",
+                pilihan: [
+                    { teks: "Menghindari komunikasi langsung dengan pegawai yang intonasi bicaranya terdengar keras", skor: 1 },
+                    { teks: "Menegur pegawai tersebut agar mengubah logat bicaranya menyesuaikan budaya tempat kerja baru", skor: 2 },
+                    { teks: "Memahami keberagaman latar belakang budaya rekan kerja dan menjembatani komunikasi agar tercipta suasana kerja yang inklusif", skor: 5 },
+                    { teks: "Bersikap biasa saja dan hanya berkomunikasi seperlunya terkait urusan pekerjaan", skor: 4 },
+                    { teks: "Menceritakan perbedaan logat tersebut sebagai bahan candaan bersama rekan satu ruangan", skor: 3 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - TIK",
+                pertanyaan: "88. Anda diminta menyusun laporan evaluasi tahunan menggunakan aplikasi pengolah data terbaru yang memiliki fitur otomatisasi analisis, namun Anda belum pernah menggunakan fitur tersebut sebelumnya. Langkah yang Anda lakukan adalah...",
+                pilihan: [
+                    { teks: "Tetap menggunakan cara manual yang lama meskipun memakan waktu berhari-hari", skor: 2 },
+                    { teks: "Mempelajari fitur baru tersebut secara mandiri melalui panduan resmi atau tutorial, lalu menerapkannya untuk meningkatkan efisiensi laporan", skor: 5 },
+                    { teks: "Meminta staf magang untuk mengerjakan bagian analisis data menggunakan aplikasi tersebut", skor: 3 },
+                    { teks: "Mengusulkan kepada atasan agar penggunaan aplikasi baru ditunda hingga diadakan pelatihan khusus", skor: 1 },
+                    { teks: "Bertanya kepada rekan kerja yang sudah mahir dan meminta bantuan untuk mengecek hasil olahan data Anda", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Profesionalisme",
+                pertanyaan: "89. Menjelang akhir tahun anggaran, beban kerja di bagian keuangan meningkat drastis sehingga Anda sering diminta lembur untuk menyelesaikan verifikasi pertanggungjawaban anggaran. Di sisi lain, Anda sudah berjanji menghadiri acara keluarga di akhir pekan. Sikap Anda adalah...",
+                pilihan: [
+                    { teks: "Menolak lembur karena hak istirahat di akhir pekan tidak boleh diganggu oleh urusan kantor", skor: 1 },
+                    { teks: "Mengutamakan penyelesaian tugas verifikasi anggaran yang mendesak sesuai target kantor, serta mengomunikasikan kondisi tersebut secara baik kepada keluarga", skor: 5 },
+                    { teks: "Hadir sebentar di kantor lalu pulang lebih awal agar tetap bisa mengikuti acara keluarga", skor: 2 },
+                    { teks: "Menyerahkan pekerjaan verifikasi Anda kepada rekan kerja lain dengan imbalan tertentu", skor: 3 },
+                    { teks: "Menyelesaikan pekerjaan semampunya pada jam kerja reguler dan melanjutkannya pada hari Senin", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Anti Radikalisme",
+                pertanyaan: "90. Dalam sebuah forum diskusi daring alumni perguruan tinggi, seseorang menyebarkan narasi yang mengajak peserta untuk tidak mempercayai lembaga negara dan memboikot pemilihan umum karena dianggap tidak sesuai dengan keyakinan tertentu. Sikap Anda sebagai ASN adalah...",
+                pilihan: [
+                    { teks: "Ikut menyukai unggahan tersebut sebagai bentuk solidaritas sesama alumni", skor: 1 },
+                    { teks: "Memberikan edukasi secara santun tentang pentingnya menjaga persatuan bangsa dan berpartisipasi aktif dalam sistem demokrasi yang sah", skor: 5 },
+                    { teks: "Langsung keluar dari grup alumni tanpa memberikan tanggapan apa pun", skor: 3 },
+                    { teks: "Membalas unggahan tersebut dengan kata-kata kasar agar orang tersebut sadar", skor: 2 },
+                    { teks: "Menghubungi pengurus grup alumni agar segera menghapus unggahan provokatif tersebut", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Anti Radikalisme",
+                pertanyaan: "91. Seorang rekan kerja baru di divisi Anda menolak mengikuti kegiatan upacara bendera rutin hari Senin dengan alasan keyakinan pribadinya tidak memperbolehkan penghormatan terhadap bendera. Sebagai rekan kerja sekaligus sesama ASN, tindakan yang paling tepat adalah...",
+                pilihan: [
+                    { teks: "Membiarkannya saja karena menghormati pilihan keyakinan pribadi setiap orang", skor: 1 },
+                    { teks: "Mengajaknya berdialog secara kekeluargaan bahwa hormat bendera adalah bentuk penghargaan terhadap simbol kedaulatan negara dan pengamalan nilai bela negara ASN, serta berkoordinasi dengan atasan", skor: 5 },
+                    { teks: "Mengucilkannya dari pergaulan kantor karena dianggap tidak memiliki jiwa nasionalisme", skor: 2 },
+                    { teks: "Melaporkannya langsung ke media sosial agar mendapat sanksi sosial dari masyarakat", skor: 1 },
+                    { teks: "Menyampaikan hal tersebut secara tertutup kepada atasan langsung untuk dilakukan pembinaan kepegawaian", skor: 4 }
+                ]
+            },
+                        {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Pelayanan Publik",
+                pertanyaan: "92. Anda bertugas di bagian pengaduan masyarakat pada sebuah instansi pelayanan publik. Seorang warga datang menyampaikan keluhan bahwa permohonan izin usahanya belum terbit melebihi batas waktu yang dijanjikan dalam standar pelayanan. Setelah Anda cek, berkas tersebut ternyata terselip di meja verifikator teknis. Sikap Anda adalah...",
+                pilihan: [
+                    { teks: "Menyalahkan petugas verifikator teknis di depan pemohon agar warga tahu bukan Anda yang lalai", skor: 2 },
+                    { teks: "Meminta maaf secara tulus atas keterlambatan tersebut, segera berkoordinasi dengan verifikator teknis untuk memprioritaskan penyelesaiannya, dan memberikan kepastian waktu terbit kepada pemohon", skor: 5 },
+                    { teks: "Meminta pemohon untuk menunggu saja di ruang tunggu tanpa memberikan kepastian waktu penyelesaian", skor: 1 },
+                    { teks: "Menyarankan pemohon untuk mengajukan ulang permohonan melalui sistem daring agar tercatat kembali", skor: 3 },
+                    { teks: "Mencatat keluhan pemohon di buku register dan menjanjikan akan menghubunginya jika berkas sudah selesai", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Pelayanan Publik",
+                pertanyaan: "93. Instansi tempat Anda bekerja berencana meningkatkan indeks kepuasan masyarakat (IKM) pada tahun ini. Sebagai staf yang berhadapan langsung dengan pengguna layanan setiap hari, kontribusi nyata yang dapat Anda usulkan adalah...",
+                pilihan: [
+                    { teks: "Meminta setiap pemohon untuk memberikan penilaian bintang lima sebelum mengambil dokumen yang sudah jadi", skor: 1 },
+                    { teks: "Mengusulkan penyederhanaan formulir isian yang berulang serta menyediakan saluran umpan balik cepat setelah layanan selesai", skor: 5 },
+                    { teks: "Menunggu hasil survei kepuasan masyarakat dari tim evaluasi pusat sebelum melakukan perubahan apa pun", skor: 2 },
+                    { teks: "Membagikan suvenir kecil kepada pemohon yang bersedia mengisi kuesioner kepuasan layanan", skor: 3 },
+                    { teks: "Menjaga keramahan dan kecepatan pelayanan di loket Anda sendiri agar mendapat penilaian baik", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Jejaring Kerja",
+                pertanyaan: "94. Anda ditunjuk menjadi ketua panitia kegiatan seminar nasional yang bekerja sama dengan pihak akademisi dan pelaku usaha. Menjelang hari pelaksanaan, salah satu sponsor utama membatalkan dukungan fasilitas secara sepihak karena kendala internal perusahaan mereka. Langkah pertama yang Anda ambil adalah...",
+                pilihan: [
+                    { teks: "Menuntut pihak sponsor secara hukum karena telah melanggar kesepakatan kerja sama", skor: 2 },
+                    { teks: "Membatalkan acara seminar karena fasilitas utama tidak lagi tersedia sesuai rencana awal", skor: 1 },
+                    { teks: "Mengadakan rapat darurat bersama panitia untuk memetakan ulang anggaran, mencari alternatif mitra pendukung, dan menyesuaikan teknis acara agar tetap berjalan lancar", skor: 5 },
+                    { teks: "Melaporkan pembatalan tersebut kepada pimpinan instansi dan menunggu arahan lebih lanjut", skor: 3 },
+                    { teks: "Mengurangi sebagian besar rangkaian acara agar biaya operasional menyesuaikan sisa anggaran yang ada", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Jejaring Kerja",
+                pertanyaan: "95. Dalam sebuah proyek kolaborasi antarbidang, Anda menyadari bahwa data yang dikirimkan oleh rekan dari bidang lain memiliki format yang berbeda dengan standar laporan tim Anda sehingga sulit diolah. Sikap Anda adalah...",
+                pilihan: [
+                    { teks: "Mengembalikan data tersebut dan memintanya menyusun ulang dari awal sesuai format yang Anda inginkan", skor: 2 },
+                    { teks: "Mengeluhkan ketidaktelitian rekan tersebut kepada ketua tim agar menjadi catatan evaluasi", skor: 1 },
+                    { teks: "Menghubungi rekan tersebut secara santun untuk mengonfirmasi isi data sekaligus mengirimkan templat baku agar mudah disesuaikan bersama", skor: 5 },
+                    { teks: "Mengolah data tersebut seadanya meskipun berisiko mengurangi akurasi laporan akhir", skor: 3 },
+                    { teks: "Mengubah format data tersebut sendiri tanpa memberi tahu rekan pengirimnya", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Sosial Budaya",
+                pertanyaan: "96. Anda ditugaskan melakukan pendampingan program pemberdayaan masyarakat di daerah pesisir yang memiliki tradisi pantangan melaut pada hari-hari tertentu. Jadwal pelatihan yang disusun kantor ternyata bertepatan dengan hari tradisi tersebut sehingga warga enggan hadir. Tindakan Anda adalah...",
+                pilihan: [
+                    { teks: "Tetap melaksanakan pelatihan sesuai jadwal kantor meskipun hanya dihadiri oleh perangkat desa", skor: 2 },
+                    { teks: "Menghormati kearifan lokal masyarakat dengan berkoordinasi bersama tokoh setempat untuk menjadwalkan ulang pelatihan di hari yang disepakati warga", skor: 5 },
+                    { teks: "Menjelaskan kepada warga bahwa program pemerintah tidak boleh dikalahkan oleh tradisi setempat", skor: 1 },
+                    { teks: "Membatalkan pelatihan di desa tersebut dan mengalihkannya ke desa lain yang lebih kooperatif", skor: 3 },
+                    { teks: "Meminta kepala desa untuk mewajibkan warganya hadir dengan memberikan uang transportasi", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - TIK",
+                pertanyaan: "97. Saat bekerja dari rumah (Work From Home) atau dinas luar kota, Anda perlu mengirimkan dokumen draf anggaran yang bersifat rahasia kepada atasan melalui jaringan internet. Praktik keamanan digital yang paling tepat Anda terapkan adalah...",
+                pilihan: [
+                    { teks: "Mengirimkan file dokumen secara langsung melalui grup percakapan umum agar cepat dibaca", skor: 1 },
+                    { teks: "Menggunakan jaringan Wi-Fi publik di kafe tanpa perlindungan tambahan agar hemat kuota pribadi", skor: 2 },
+                    { teks: "Mengenkripsi atau memberi kata sandi pada file dokumen, mengirimkannya melalui saluran resmi instansi, dan menyampaikan kata sandinya lewat jalur terpisah", skor: 5 },
+                    { teks: "Mengunggah dokumen ke situs berbagi file gratis di internet lalu mengirimkan tautannya kepada atasan", skor: 3 },
+                    { teks: "Mengirimkan dokumen melalui email dinas resmi menggunakan koneksi internet pribadi", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - TIK",
+                pertanyaan: "98. Kantor Anda baru saja mengadopsi sistem rapat daring (video conference) dan manajemen tugas berbasis aplikasi untuk menghemat anggaran perjalanan dinas. Beberapa anggota tim sering terlambat bergabung dan lupa memperbarui progres tugas di aplikasi. Sebagai koordinator tim, langkah Anda adalah...",
+                pilihan: [
+                    { teks: "Kembali mengadakan rapat tatap muka konvensional karena sistem daring dinilai kurang efektif", skor: 1 },
+                    { teks: "Menyepakati aturan main rapat daring, mengaktifkan fitur pengingat otomatis pada aplikasi, serta mengevaluasi kendala penggunaan secara berkala", skor: 5 },
+                    { teks: "Memberikan sanksi pemotongan tunjangan kinerja bagi anggota yang lupa memperbarui aplikasi", skor: 2 },
+                    { teks: "Mengingatkan anggota tim satu per satu melalui pesan pribadi setiap kali menjelang rapat", skor: 4 },
+                    { teks: "Membiarkan kondisi tersebut berjalan karena tim masih dalam masa penyesuaian teknologi baru", skor: 3 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Profesionalisme",
+                pertanyaan: "99. Setelah menyelesaikan sebuah program kerja dengan hasil yang sangat baik, pimpinan memberikan pujian secara terbuka kepada Anda dalam rapat evaluasi, padahal keberhasilan tersebut merupakan hasil kerja keras seluruh anggota tim. Sikap Anda adalah...",
+                pilihan: [
+                    { teks: "Menerima pujian tersebut sepenuhnya karena Anda yang paling banyak berperan dalam tim", skor: 1 },
+                    { teks: "Mengucapkan terima kasih dan menegaskan bahwa keberhasilan tersebut tercapai berkat kontribusi serta kerja sama seluruh anggota tim", skor: 5 },
+                    { teks: "Merendah dengan mengatakan bahwa hasil tersebut sebenarnya masih banyak kekurangan", skor: 3 },
+                    { teks: "Diam saja dan tersenyum agar tidak terkesan sombong di hadapan rekan kerja lainnya", skor: 2 },
+                    { teks: "Mengucapkan terima kasih kepada pimpinan lalu mentraktir anggota tim setelah rapat selesai", skor: 4 }
+                ]
+            },
+                       {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Pelayanan Publik",
+                pertanyaan: "100. Seorang pemohon layanan publik meminta percepatan penerbitan dokumen perizinan karena tiket keberangkatan dinasnya sudah terjadwal besok pagi, padahal prosedur standar penerbitan membutuhkan waktu dua hari kerja. Sikap Anda sebagai petugas pelayanan adalah...",
+                pilihan: [
+                    { teks: "Menyetujui permintaannya karena merasa kasihan dengan jadwal keberangkatannya", skor: 2 },
+                    { teks: "Menolak permintaannya dengan nada ketus karena ia terlambat mengurus dokumen", skor: 1 },
+                    { teks: "Menjelaskan secara santun ketentuan waktu standar pelayanan yang berlaku bagi semua pemohon, lalu mengecek kelengkapan berkasnya agar segera diproses tepat waktu sesuai prosedur", skor: 5 },
+                    { teks: "Memintanya menemui atasan langsung Anda untuk meminta dispensasi khusus", skor: 3 },
+                    { teks: "Menjanjikan akan mencoba menyelesaikannya hari ini namun tidak memberikan kepastian", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Pelayanan Publik",
+                pertanyaan: "101. Pada survei kepuasan masyarakat triwulan ini, unit pelayanan Anda mendapat banyak masukan agar waktu tunggu antrean tidak terasa membosankan dan informasi tahapan proses berkas lebih transparan. Usulan perbaikan yang paling tepat adalah...",
+                pilihan: [
+                    { teks: "Memasang televisi hiburan di ruang tunggu agar pemohon tidak memperhatikan lamanya antrean", skor: 3 },
+                    { teks: "Mengusulkan layar monitor status progres berkas secara real-time serta estimasi waktu tunggu di ruang pelayanan", skor: 5 },
+                    { teks: "Membatasi jumlah kuota antrean harian agar ruang tunggu selalu terlihat sepi", skor: 2 },
+                    { teks: "Menambah kursi tunggu yang lebih nyaman tanpa mengubah sistem informasi antrean", skor: 4 },
+                    { teks: "Mengabaikan masukan tersebut karena waktu pelayanan sudah sesuai SOP", skor: 1 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Jejaring Kerja",
+                pertanyaan: "102. Anda diminta mewakili unit kerja dalam tim gugus tugas lintas instansi untuk penanganan bencana daerah. Pada awal koordinasi, terjadi tumpang tindih pembagian logistik di lapangan karena masing-masing instansi berjalan sendiri. Langkah Anda adalah...",
+                pilihan: [
+                    { teks: "Fokus menyalurkan logistik milik instansi Anda sendiri agar target laporan unit tercapai", skor: 2 },
+                    { teks: "Mengusulkan pembuatan posko data terpadu dan pemetaan wilayah distribusi bersama agar bantuan merata dan tidak tumpang tindih", skor: 5 },
+                    { teks: "Menunggu pimpinan daerah turun tangan langsung untuk mengatur pembagian tugas tiap instansi", skor: 3 },
+                    { teks: "Mengkritik instansi lain yang dinilai tidak mau berkoordinasi sejak awal", skor: 1 },
+                    { teks: "Mencatat wilayah yang sudah didatangi instansi lain lalu mengarahkan tim Anda ke lokasi berbeda", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Jejaring Kerja",
+                pertanyaan: "103. Seorang rekan kerja dari bagian lain yang pernah berselisih paham dengan Anda dalam rapat sebelumnya kini ditunjuk menjadi mitra kerja utama Anda dalam sebuah proyek strategis. Sikap Anda adalah...",
+                pilihan: [
+                    { teks: "Meminta atasan mengganti mitra kerja tersebut agar tidak terjadi konflik berkepanjangan", skor: 1 },
+                    { teks: "Bekerja secara profesional, mengesampingkan perbedaan pendapat masa lalu, dan fokus membangun komunikasi yang efektif demi keberhasilan proyek", skor: 5 },
+                    { teks: "Membatasi komunikasi hanya melalui pesan tertulis seperlunya tanpa berdiskusi langsung", skor: 3 },
+                    { teks: "Menunggu ia memulai komunikasi terlebih dahulu sebelum Anda membagikan rencana kerja", skor: 2 },
+                    { teks: "Tetap bekerja sama secara normal namun tetap waspada terhadap setiap usulannya", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Sosial Budaya",
+                pertanyaan: "104. Anda baru saja diangkat menjadi ketua tim di unit kerja yang anggotanya berasal dari berbagai generasi dan latar belakang budaya berbeda. Sebagian anggota lebih menyukai diskusi tatap muka yang informal, sementara sebagian lainnya terbiasa dengan instruksi tertulis yang terstruktur. Langkah Anda adalah...",
+                pilihan: [
+                    { teks: "Mewajibkan seluruh anggota mengikuti gaya komunikasi tertulis yang Anda sukai", skor: 2 },
+                    { teks: "Mengombinasikan sesi diskusi tatap muka yang terbuka dengan ringkasan pembagian tugas tertulis agar seluruh anggota merasa terfasilitasi", skor: 5 },
+                    { teks: "Membagi tim menjadi dua kelompok terpisah berdasarkan gaya komunikasi masing-masing", skor: 1 },
+                    { teks: "Membiarkan masing-masing anggota bekerja dengan caranya sendiri asalkan target tercapai", skor: 3 },
+                    { teks: "Mengadakan rapat rutin mingguan untuk menyamakan persepsi seluruh anggota tim", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - TIK",
+                pertanyaan: "105. Saat sedang mengolah data kependudukan di komputer kantor, Anda mendapati sebuah flashdisk tak bertuan tertancap di salah satu komputer bersama yang terhubung ke jaringan internal instansi. Tindakan keamanan siber yang paling tepat Anda lakukan adalah...",
+                pilihan: [
+                    { teks: "Membuka isi flashdisk tersebut untuk mencari tahu siapa pemiliknya", skor: 1 },
+                    { teks: "Mencabut flashdisk tersebut tanpa menyentuh isinya dan segera melaporkannya kepada tim keamanan informasi atau IT kantor untuk diperiksa secara aman", skor: 5 },
+                    { teks: "Memformat flashdisk tersebut agar bisa digunakan sebagai inventaris ruangan", skor: 2 },
+                    { teks: "Menanyakan di grup percakapan ruangan siapa yang meninggalkan flashdisk tanpa mencabutnya", skor: 3 },
+                    { teks: "Mencabut flashdisk tersebut dan menyimpannya di laci meja Anda sampai ada yang mencari", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - TIK",
+                pertanyaan: "106. Instansi Anda mulai mengintegrasikan layanan administrasi ke dalam satu portal super-app pemerintah. Namun, beberapa pegawai di unit Anda sering salah menginput data karena tampilan antarmuka aplikasi yang baru. Sebagai pegawai yang cepat beradaptasi dengan teknologi, tindakan Anda adalah...",
+                pilihan: [
+                    { teks: "Fokus menyelesaikan pekerjaan sendiri dengan cepat agar mendapat penilaian kinerja terbaik", skor: 3 },
+                    { teks: "Membuat catatan panduan singkat langkah demi langkah dan berinisiatif mengadakan sesi berbagi (coaching clinic) singkat bagi rekan satu unit", skor: 5 },
+                    { teks: "Meminta bagian IT untuk menyederhanakan tampilan aplikasi karena menyulitkan pegawai", skor: 2 },
+                    { teks: "Membantu mengisikan data rekan kerja yang meminta bantuan secara langsung", skor: 4 },
+                    { teks: "Membiarkan rekan kerja belajar dari kesalahan input mereka sendiri", skor: 1 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Profesionalisme",
+                pertanyaan: "107. Anda ditugaskan menyusun kajian kebijakan publik dalam waktu tiga hari. Pada hari kedua, data utama yang Anda gunakan ternyata mengalami pembaruan resmi dari badan statistik pusat sehingga sebagian besar analisis awal Anda harus dihitung ulang. Sikap Anda adalah...",
+                pilihan: [
+                    { teks: "Tetap menggunakan data lama karena tenggat waktu sudah sangat dekat dan atasan tidak akan menyadari perbedaannya", skor: 1 },
+                    { teks: "Segera memperbarui analisis menggunakan data resmi terbaru dan mengatur ulang jadwal kerja agar kajian selesai akurat dan tepat waktu", skor: 5 },
+                    { teks: "Meminta perpanjangan waktu pengumpulan tugas selama satu minggu kepada atasan", skor: 3 },
+                    { teks: "Menyertakan data lama pada isi laporan dan hanya mencantumkan data baru pada bagian lampiran", skor: 2 },
+                    { teks: "Melaporkan perubahan data tersebut kepada atasan dan menanyakan apakah perlu dihitung ulang", skor: 4 }
+                ]
+            },
+                        {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Pelayanan Publik",
+                pertanyaan: "108. Saat sedang bertugas di meja layanan pengaduan, seorang warga datang dengan emosi tinggi karena permohonan bantuan sosialnya ditolak oleh sistem verifikasi pusat. Setelah Anda periksa, penolakan terjadi karena data kependudukannya belum diperbarui di dinas terkait. Sikap Anda adalah...",
+                pilihan: [
+                    { teks: "Menyalahkannya karena tidak mengurus pembaruan data kependudukan sebelum mendaftar", skor: 1 },
+                    { teks: "Menjelaskan penyebab penolakan secara tenang dan empatik, serta memberikan panduan langkah demi langkah cara memperbarui data kependudukannya agar dapat mendaftar pada periode berikutnya", skor: 5 },
+                    { teks: "Menyarankannya untuk langsung mendatangi kantor dinas kependudukan tanpa menjelaskan masalah datanya", skor: 3 },
+                    { teks: "Memintanya menunggu hingga emosi mereda sebelum Anda mau berbicara dengannya", skor: 2 },
+                    { teks: "Mencatat keluhannya dan meminta nomor teleponnya untuk dihubungi jika ada kebijakan baru", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Profesionalisme",
+                pertanyaan: "109. Anda ditunjuk sebagai penanggung jawab kegiatan sosialisasi kebijakan baru di daerah. Sehari sebelum acara dimulai, narasumber utama yang telah dijadwalkan mendadak berhalangan hadir karena kondisi darurat kesehatan. Langkah cepat yang Anda ambil adalah...",
+                pilihan: [
+                    { teks: "Membatalkan acara sosialisasi secara mendadak dan meminta maaf kepada seluruh peserta", skor: 1 },
+                    { teks: "Segera berkoordinasi dengan pimpinan untuk menunjuk narasumber pengganti yang kompeten di bidang tersebut serta mengirimkan bahan paparan yang telah disiapkan agar acara tetap berjalan sesuai jadwal", skor: 5 },
+                    { teks: "Menggantikan posisi narasumber sendiri tanpa berkoordinasi terlebih dahulu dengan pimpinan", skor: 3 },
+                    { teks: "Mengubah agenda acara menjadi diskusi bebas antarpeserta hingga waktu selesai", skor: 2 },
+                    { teks: "Menghubungi narasumber utama untuk memintanya tetap memberikan materi secara daring dari rumah sakit", skor: 4 }
+                ]
+            },
+            {
+                subtes: "TKP",
+                labelSubtes: "Tes Karakteristik Pribadi (TKP) - Anti Radikalisme",
+                pertanyaan: "110. Anda melihat salah satu rekan kerja di unit Anda secara aktif membagikan selebaran berisi ajakan untuk menolak program vaksinasi nasional dan menuding pemerintah sengaja membahayakan masyarakat melalui kebijakan kesehatan tersebut. Tindakan yang paling tepat adalah...",
+                pilihan: [
+                    { teks: "Membiarkannya saja karena setiap pegawai berhak memiliki pandangan pribadi terhadap kebijakan kesehatan", skor: 1 },
+                    { teks: "Mengajak rekan tersebut berdiskusi dengan menyajikan data resmi yang valid serta melaporkannya kepada atasan langsung untuk pembinaan karena tindakan tersebut bertentangan dengan kewajiban ASN mendukung program pemerintah", skor: 5 },
+                    { teks: "Mengambil seluruh selebaran dari mejanya secara diam-diam lalu membuangnya ke tempat sampah", skor: 2 },
+                    { teks: "Mengingatkan rekan-rekan satu ruangan agar tidak memercayai selebaran yang dibagikan tersebut", skor: 4 },
+                    { teks: "Berdebat dengannya di ruang kerja agar rekan-rekan lain tahu bahwa pendapatnya keliru", skor: 3 }
+                ]
+            }
+
+
+
+        ];
+
+        // =========================================================================
+        // STATE APLIKASI
+        // =========================================================================
+        let currentIndex = 0;
+        let savedAnswers = new Array(bankSoal.length).fill(null); // Jawaban tersimpan (Hijau)
+        let tempSelected = null; // Pilihan sementara sebelum klik 'Simpan dan Lanjutkan'
+        let remainingSeconds = DURASI_DETIK;
+        let timerInterval = null;
+
+        // Tahap 1 -> Tahap 2
+               function goToConfirmation() {
+            const nik = document.getElementById("input-nik").value.trim();
+            const nopes = document.getElementById("input-nopes").value.trim();
+            const nama = document.getElementById("input-nama").value.trim();
+            const pinReg = document.getElementById("input-pin-reg").value.trim();
+            const pinSesi = document.getElementById("input-pin-sesi").value.trim();
+
+            if (!nik || !nopes || !nama || !pinReg || !pinSesi) {
+                alert("Harap lengkapi seluruh data identitas dan PIN terlebih dahulu.");
+                return;
+            }
+
+            if (pinSesi !== PIN_SESI_ADMIN) {
+                alert("AKSES DITOLAK! PIN Sesi salah. Silakan hubungi Admin.");
+                document.getElementById("input-pin-sesi").value = "";
+                return;
+            }
+
+            document.getElementById("conf-nik").textContent = nik;
+            document.getElementById("conf-nopes").textContent = nopes;
+            document.getElementById("conf-nama").textContent = nama;
+            document.getElementById("conf-info-soal").textContent = `${bankSoal.length} Soal (${Math.floor(DURASI_DETIK / 60)} Menit)`;
+
+            document.getElementById("hdr-nama").textContent = nama.toUpperCase();
+            document.getElementById("hdr-nopes").textContent = "No. Peserta: " + nopes;
+
+            document.getElementById("step-login").style.display = "none";
+            document.getElementById("step-confirm").style.display = "flex";
+        }
+
+
+        function cancelToLogin() {
+            document.getElementById("step-confirm").style.display = "none";
+            document.getElementById("step-login").style.display = "flex";
+        }
+
+        // Tahap 2 -> Tahap 3 (Mulai Ujian)
+        function startExam() {
+            document.getElementById("step-confirm").style.display = "none";
+            document.getElementById("step-exam").style.display = "flex";
+            document.getElementById("header-user-info").style.display = "block";
+
+            document.getElementById("stat-batas-waktu").textContent = `${Math.floor(DURASI_DETIK / 60)} Menit`;
+            document.getElementById("stat-total-soal").textContent = bankSoal.length;
+
+            updateStats();
+            renderQuestion(0);
+            startCountdown();
+        }
+
+        function startCountdown() {
+            updateClockDisplay();
+            timerInterval = setInterval(() => {
+                remainingSeconds--;
+                updateClockDisplay();
+
+                if (remainingSeconds <= 60) {
+                    document.getElementById("timer-box").classList.add("warning");
+                }
+
+                if (remainingSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    alert("WAKTU UJIAN HABIS! Sistem akan otomatis menutup ujian dan menampilkan skor Anda.");
+                    finishExam();
+                }
+            }, 1000);
+        }
+
+        function updateClockDisplay() {
+            const hrs = Math.floor(remainingSeconds / 3600);
+            const mins = Math.floor((remainingSeconds % 3600) / 60);
+            const secs = remainingSeconds % 60;
+            document.getElementById("clock-display").textContent =
+                `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function updateStats() {
+            const answeredCount = savedAnswers.filter(val => val !== null).length;
+            const unansweredCount = bankSoal.length - answeredCount;
+            document.getElementById("stat-dijawab").textContent = answeredCount;
+            document.getElementById("stat-belum").textContent = unansweredCount;
+        }
+
+        function renderNumberGrid() {
+            const grid = document.getElementById("number-grid");
+            grid.innerHTML = "";
+            bankSoal.forEach((_, idx) => {
+                const cell = document.createElement("div");
+                cell.className = "num-cell";
+                if (savedAnswers[idx] !== null) cell.classList.add("answered");
+                if (idx === currentIndex) cell.classList.add("current");
+                cell.textContent = idx + 1;
+                cell.onclick = () => renderQuestion(idx);
+                grid.appendChild(cell);
+            });
+        }
+
+        function renderQuestion(index) {
+            currentIndex = index;
+            // Saat membuka soal, muat jawaban yang sudah tersimpan jika ada
+            tempSelected = savedAnswers[index];
+
+            const q = bankSoal[index];
+            document.getElementById("q-title-num").textContent = `Soal No. ${index + 1}`;
+            document.getElementById("q-category").textContent = q.labelSubtes;
+            document.getElementById("q-text").textContent = q.pertanyaan;
+
+            renderOptions();
+            renderNumberGrid();
+        }
+
+        function renderOptions() {
+            const q = bankSoal[currentIndex];
+            const container = document.getElementById("options-list");
+            container.innerHTML = "";
+
+            const huruf = ["A", "B", "C", "D", "E"];
+            q.pilihan.forEach((opt, optIdx) => {
+                const label = document.createElement("label");
+                label.className = "option-row";
+
+                if (savedAnswers[currentIndex] === optIdx && tempSelected === optIdx) {
+                    label.classList.add("saved-answer");
+                } else if (tempSelected === optIdx) {
+                    label.classList.add("selected-temp");
+                }
+
+                const radio = document.createElement("input");
+                radio.type = "radio";
+                radio.name = "pilihan_jawaban";
+                radio.checked = (tempSelected === optIdx);
+                radio.onclick = () => {
+                    tempSelected = optIdx;
+                    renderOptions();
+                };
+
+                label.appendChild(radio);
+                label.appendChild(document.createTextNode(`${huruf[optIdx]}. ${opt.teks}`));
+                container.appendChild(label);
+            });
+        }
+
+        // Fungsi Khas CAT BKN: Simpan dan Lanjutkan
+        function saveAndNext() {
+            if (tempSelected === null) {
+                alert("Silakan pilih salah satu jawaban (A, B, C, D, atau E) terlebih dahulu, atau klik 'Lewatkan Soal Ini'.");
+                return;
+            }
+
+            savedAnswers[currentIndex] = tempSelected;
+            updateStats();
+
+            if (currentIndex < bankSoal.length - 1) {
+                renderQuestion(currentIndex + 1);
+            } else {
+                // Jika di soal terakhir, kembali ke soal nomor 1 (perilaku standar CAT BKN)
+                renderQuestion(0);
+            }
+        }
+
+        // Fungsi Khas CAT BKN: Lewatkan Soal Ini (tidak menyimpan pilihan sementara)
+        function skipQuestion() {
+            if (currentIndex < bankSoal.length - 1) {
+                renderQuestion(currentIndex + 1);
+            } else {
+                renderQuestion(0);
+            }
+        }
+
+        function confirmFinishExam() {
+            const belum = savedAnswers.filter(val => val === null).length;
+            const pesan = belum > 0
+                ? `Masih ada ${belum} soal yang BELUM DIJAWAB (kotak merah).
+Apakah Anda yakin ingin mengakhiri ujian sekarang?`
+                : "Semua soal sudah dijawab. Apakah Anda yakin ingin mengakhiri ujian dan melihat hasil skor?";
+
+            if (confirm(pesan)) {
+                finishExam();
+            }
+        }
+
+        // Tahap 3 -> Tahap 4 (Perhitungan Nilai & Passing Grade)
+        function finishExam() {
+            clearInterval(timerInterval);
+            document.getElementById("step-exam").style.display = "none";
+            document.getElementById("step-result").style.display = "block";
+
+            document.getElementById("res-nama").textContent = document.getElementById("input-nama").value;
+            document.getElementById("res-id").textContent =
+                `${document.getElementById("input-nopes").value} / ${document.getElementById("input-nik").value}`;
+
+            const skorSubtes = { TWK: 0, TIU: 0, TKP: 0 };
+            const jumlahSubtes = { TWK: 0, TIU: 0, TKP: 0 };
+
+            bankSoal.forEach((q, idx) => {
+                jumlahSubtes[q.subtes]++;
+                const ansIdx = savedAnswers[idx];
+                if (ansIdx !== null) {
+                    skorSubtes[q.subtes] += q.pilihan[ansIdx].skor;
+                }
+            });
+
+            const tbody = document.getElementById("score-tbody");
+            tbody.innerHTML = "";
+
+            const daftarSubtes = [
+                { kode: "TWK", nama: "Tes Wawasan Kebangsaan (TWK)" },
+                { kode: "TIU", nama: "Tes Intelegensia Umum (TIU)" },
+                { kode: "TKP", nama: "Tes Karakteristik Pribadi (TKP)" }
+            ];
+
+            let totalSkor = 0;
+            let totalPG = 0;
+            let lulusSemua = true;
+
+            daftarSubtes.forEach(item => {
+                const s = skorSubtes[item.kode];
+                const pg = PASSING_GRADE[item.kode];
+                const isPass = s >= pg;
+                if (!isPass) lulusSemua = false;
+
+                totalSkor += s;
+                totalPG += pg;
+
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td style="text-align: left;">${item.nama}</td>
+                    <td>${jumlahSubtes[item.kode]}</td>
+                    <td><strong>${s}</strong></td>
+                    <td>${pg}</td>
+                    <td>${isPass ? '<span class="badge-pass">MEMENUHI</span>' : '<span class="badge-fail">TIDAK MEMENUHI</span>'}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById("res-total-skor").textContent = totalSkor;
+            document.getElementById("res-total-pg").textContent = totalPG;
+            document.getElementById("res-status-akhir").innerHTML = lulusSemua
+                ? '<span class="badge-pass">LULUS PASSING GRADE (P/L)</span>'
+                : '<span class="badge-fail">TIDAK LULUS (TL)</span>';
+        }
+    </script>
+</body>
+</html>
